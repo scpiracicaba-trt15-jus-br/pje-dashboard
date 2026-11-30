@@ -6409,5 +6409,307 @@
   ],
   "id": "1a21e168d596e290",
   "data": "2026-11-27"
+ },
+ {
+  "nome": "CLAUDIR DE OLIVEIRA JUNIOR",
+  "matricula": "31976",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-29",
+    "2027-04-02"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-28"
+   ],
+   [
+    "2027-12-09",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a22a665f10fbde3",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "WELLINGTON GEORGE BRAGA PAZ",
+  "matricula": "54992",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-18",
+    "2027-01-22"
+   ],
+   [
+    "2027-05-17",
+    "2027-05-26"
+   ],
+   [
+    "2027-09-08",
+    "2027-09-22"
+   ]
+  ],
+  "id": "1a22a66ba417d9a9",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "ELINE ANA SAMPAIO CORADI CASTRO",
+  "matricula": "93181",
+  "tipo": "Alteração de férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-01-25",
+    "2027-01-29"
+   ],
+   [
+    "2027-07-19",
+    "2027-08-06"
+   ],
+   [
+    "2027-09-27",
+    "2027-10-02"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-01-25",
+    "2027-01-29"
+   ],
+   [
+    "2027-06-21",
+    "2027-06-25"
+   ],
+   [
+    "2027-11-29",
+    "2027-12-18"
+   ]
+  ],
+  "id": "1a22ccb99036d54b",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "LUZIA DANIELLE DOS SANTOS FABIANO",
+  "matricula": "92886",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-05-17",
+    "2027-06-01"
+   ],
+   [
+    "2027-11-03",
+    "2027-11-16"
+   ]
+  ],
+  "id": "1a22d24fa97bb39e",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "NEUSA APARECIDA ASBAHR BAIS",
+  "matricula": "51969",
+  "tipo": "Alteração de férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-01-07",
+    "2027-02-05"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-01-15",
+    "2027-02-13"
+   ]
+  ],
+  "id": "1a22d437c0bcde64",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "LUZIA DANIELLE DOS SANTOS FABIANO",
+  "matricula": "92886",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-05-17",
+    "2027-06-01"
+   ],
+   [
+    "2027-11-03",
+    "2027-11-16"
+   ]
+  ],
+  "id": "1a22daaa92f8a5dd",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "SONIA CRISTINA DOS SANTOS FRANCO",
+  "matricula": "54453",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-07",
+    "2027-01-15"
+   ],
+   [
+    "2027-07-12",
+    "2027-07-22"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-22"
+   ]
+  ],
+  "id": "1a22dab073e16f44",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "RAFAELA CABRAL BURATO",
+  "matricula": "47058",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-15",
+    "2027-03-23"
+   ],
+   [
+    "2027-07-12",
+    "2027-07-16"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-28"
+   ]
+  ],
+  "id": "1a22dab31565f5c8",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "ELINE ANA SAMPAIO CORADI CASTRO",
+  "matricula": "93181",
+  "tipo": "Alteração de Férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-01-25",
+    "2027-01-29"
+   ],
+   [
+    "2027-07-19",
+    "2027-08-06"
+   ],
+   [
+    "2027-09-27",
+    "2027-10-02"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-01-25",
+    "2027-01-29"
+   ],
+   [
+    "2027-06-21",
+    "2027-06-25"
+   ],
+   [
+    "2027-11-29",
+    "2027-12-18"
+   ]
+  ],
+  "id": "1a22e01650b7dd01",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "NEUSA APARECIDA ASBAHR BAIS",
+  "matricula": "51969",
+  "tipo": "Alteração de Férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-01-07",
+    "2027-02-05"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-01-15",
+    "2027-02-13"
+   ]
+  ],
+  "id": "1a22e0269217a78e",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "LEANDRO MAC FADDEN NEGRI",
+  "matricula": "81361",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-18",
+    "2027-01-22"
+   ],
+   [
+    "2027-07-12",
+    "2027-07-23"
+   ],
+   [
+    "2027-12-06",
+    "2027-12-18"
+   ]
+  ],
+  "id": "1a22e08f51eb47a9",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "MARIA LUCIA RAMOS BUZON SILVA",
+  "matricula": "27898",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-11",
+    "2027-01-20"
+   ],
+   [
+    "2027-04-29",
+    "2027-05-03"
+   ],
+   [
+    "2027-07-02",
+    "2027-07-16"
+   ]
+  ],
+  "id": "1a22e2ec50920fc2",
+  "data": "2026-11-30"
+ },
+ {
+  "nome": "LILIANA SQUARIZZI FERREIRA CANTARIM",
+  "matricula": "86096",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-02-01",
+    "2027-02-05"
+   ],
+   [
+    "2027-08-12",
+    "2027-08-26"
+   ],
+   [
+    "2027-11-03",
+    "2027-11-12"
+   ]
+  ],
+  "id": "1a22e31e02ba5cb5",
+  "data": "2026-11-30"
  }
 ]
