@@ -178,7 +178,7 @@ def main():
             obs = th.split('TELETRABALHO -', 1)[-1].strip().capitalize() if 'TELETRABALHO -' in th else ''
         else:
             mod, sit, obs = ('Teletrabalho Parcial' if 'PARCIAL' in th else 'Teletrabalho Total'), 'deferido', ''
-        p['tele_rel'] = {'fonte': 'relação', 'requerimento': None, 'modalidade': mod, 'meses': None,
+        p['tele_rel'] = {'fonte': 'relação', 'requerimento': None, 'proad': r.get('proad'), 'modalidade': mod, 'meses': None,
                          'situacao': sit, 'inicio': r['inicio'], 'ate_previsto': r['fim'], 'obs': obs or None,
                          'tipo_horario': r['tipo_horario'], 'data_relacao': rel['data_referencia']}
 

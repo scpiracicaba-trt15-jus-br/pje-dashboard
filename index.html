@@ -4713,7 +4713,7 @@ route();
       if(ant){sit=`deferido até ${brA(ant.ate_previsto)} · nova indicação em análise`;}
       else {cls='pend';sit='aguardando decisão';}
     }
-    const req=rel?`Relação oficial de ${brA(t.data_relacao)}`:(t.requerimento?`Req. nº ${t.requerimento}`:'Requerimento sem nº no e-mail');
+    const req=rel?`Relação oficial de ${brA(t.data_relacao)}`+(t.proad?` · PROAD ${t.proad}`:``):(t.requerimento?`Req. nº ${t.requerimento}`:'Requerimento sem nº no e-mail');
     const txt=rel
       ? `${req} · ${t.tipo_horario} · ${sit}`+(t.inicio?` · início ${brA(t.inicio)}`:'')+
         (t.ate_previsto?` · fim ${brA(t.ate_previsto)}`:' · sem data de término')
