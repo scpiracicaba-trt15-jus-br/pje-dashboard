@@ -16,6 +16,9 @@ Teletrabalho (base/teletrabalho.json, e-mails de indicação/deferimento/indefer
   cada indicação abre um registro (nº do requerimento, modalidade, meses); o deferimento ou indeferimento
   seguinte do mesmo servidor fecha o registro. Sai em "teletrabalho" (registro mais recente) e
   "teletrabalho_historico" de cada servidor.
+  A relação oficial (base/teletrabalho_relacao.json: início, fim e tipo de horário) define a situação atual,
+  salvo e-mail do ROL posterior à data da relação. Condição especial aparece como tal; deferido com fim no
+  passado aparece como "vencido em <data>".
 """
 import json, os, re, unicodedata, datetime, hashlib
 
@@ -156,6 +159,29 @@ def main():
         if e['evento'] == 'deferimento':
             aberto['ate_previsto'] = mais_meses(e['data'], e['meses'])
 
+    # Relação oficial de teletrabalho (base/teletrabalho_relacao.json): situação atual de cada servidor
+    # (início, fim, tipo de horário). Prevalece sobre os e-mails, salvo e-mail do ROL posterior à data da relação.
+    rel_f = os.path.join(AQUI, 'base', 'teletrabalho_relacao.json')
+    rel = json.load(open(rel_f, encoding='utf-8')) if os.path.exists(rel_f) else {'servidores': []}
+    rel_fora = set()
+    for r in rel['servidores']:
+        if fora(r['nome']):
+            continue
+        k = idx.achar(r['nome'].title())
+        if not k:
+            rel_fora.add(r['nome'].title()); continue
+        p = idx.pessoas[k]
+        p['matricula'] = p['matricula'] or r['matricula']
+        th = r['tipo_horario'].upper()
+        if th.startswith('CONDIÇÃO ESPECIAL') or th.startswith('CONDICAO ESPECIAL'):
+            mod, sit = 'Condição Especial', 'condição especial'
+            obs = th.split('TELETRABALHO -', 1)[-1].strip().capitalize() if 'TELETRABALHO -' in th else ''
+        else:
+            mod, sit, obs = ('Teletrabalho Parcial' if 'PARCIAL' in th else 'Teletrabalho Total'), 'deferido', ''
+        p['tele_rel'] = {'fonte': 'relação', 'requerimento': None, 'modalidade': mod, 'meses': None,
+                         'situacao': sit, 'inicio': r['inicio'], 'ate_previsto': r['fim'], 'obs': obs or None,
+                         'tipo_horario': r['tipo_horario'], 'data_relacao': rel['data_referencia']}
+
     def dias(a, b):
         return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days + 1
 
@@ -175,10 +201,14 @@ def main():
         if not fer and not fol and p['unidade'] is None:
             continue
         hist = sorted(p['tele'], key=lambda r: r.get('indicado_em') or r.get('decidido_em'))
+        atual = hist[-1] if hist else None
+        tr = p.get('tele_rel')
+        if tr and not (atual and max(atual.get('indicado_em') or '', atual.get('decidido_em') or '') > tr['data_relacao']):
+            atual = tr
         saida.append({'nome': p['nome'], 'matricula': p['matricula'], 'setor': p['setor'] or 'Não localizado no organograma',
                       'cargo': p['cargo'], 'ferias': fer, 'folgas': sorted(fol, key=lambda f: f['de']),
                       'ultima_solicitacao': max((ev['data'] for ev in p['eventos']), default=None),
-                      'teletrabalho': hist[-1] if hist else None, 'teletrabalho_historico': hist})
+                      'teletrabalho': atual, 'teletrabalho_historico': hist})
     ordem = {s: i for i, s in enumerate(ORDEM)}
     saida.sort(key=lambda x: (ordem.get(x['setor'], 99), x['nome']))
     ult = max((e['data'] for e in sol), default=None)
@@ -194,6 +224,10 @@ def main():
         print('Não localizados no organograma:', ', '.join(sem))
     print(f"Teletrabalho: {sum(1 for x in saida if x['teletrabalho'])} servidores com registro; "
           f"último e-mail {ult_tel}.")
+    print(f"Relação de teletrabalho ({rel.get('data_referencia')}): "
+          f"{sum(1 for x in saida if (x['teletrabalho'] or {}).get('fonte') == 'relação')} servidores.")
+    if rel_fora:
+        print('Relação de teletrabalho — fora do organograma (não exibidos):', ', '.join(sorted(rel_fora)))
     if tele_fora:
         print('Teletrabalho de servidores fora do organograma (não exibidos):', ', '.join(sorted(tele_fora)))
 

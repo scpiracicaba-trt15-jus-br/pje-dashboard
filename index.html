@@ -891,6 +891,7 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
 .fx-pill.tt{background:#e3edf7;color:#1d4f80}
 .fx-pill.tt.pend{background:#fff3d6;color:#8a5a00}
 .fx-pill.tt.ind,.fx-pill.tt.venc{background:#eee;color:#777}
+.fx-tt.esp,.fx-pill.tt.esp{background:#efe4f7;color:#6a2c8f}
 @media (max-width:640px){.fx-toolbar select,.fx-toolbar input{min-width:0;width:100%}.fx-meses{height:100px}.fx-mes .m{font-size:10px}}
 
 .ferias-table {
@@ -4699,17 +4700,25 @@ route();
   // Teletrabalho (e-mails de indicação/deferimento/indeferimento do ROL)
   function tele(s){
     const t=s.teletrabalho; if(!t) return null;
+    const rel=t.fonte==='relação';
     let cls='',sit;
-    if(t.situacao==='deferido'){ if(t.ate_previsto&&dt(t.ate_previsto)<hoje){cls='venc';sit='vencido';} else sit='deferido'; }
+    if(t.situacao==='condição especial'){cls='esp';sit='condição especial';}
+    else if(t.situacao==='deferido'){
+      if(t.ate_previsto&&dt(t.ate_previsto)<hoje){cls='venc';sit=rel?`já vencido em ${brA(t.ate_previsto)}`:'vencido';}
+      else sit=rel?(t.ate_previsto?`vigente até ${brA(t.ate_previsto)}`:'vigente'):'deferido';
+    }
     else if(t.situacao==='indeferido'){cls='ind';sit='indeferido';}
     else {cls='pend';sit='aguardando decisão';}
-    const req=t.requerimento?`Req. nº ${t.requerimento}`:'Requerimento sem nº no e-mail';
-    const txt=`${req} · ${t.modalidade} · ${t.meses} mês(es) · ${sit}`+
-      (t.indicado_em?` · indicado em ${brA(t.indicado_em)}`:'')+
-      (t.decidido_em?` · ${t.situacao} em ${brA(t.decidido_em)}`:'')+
-      (t.ate_previsto?` · previsão até ${brA(t.ate_previsto)}`:'');
-    const hist=(s.teletrabalho_historico||[]).slice(0,-1).map(h=>`${h.requerimento||'s/ nº'} (${h.situacao})`).join(', ');
-    return {cls,sit,req,txt:txt+(hist?`\nAnteriores: ${hist}`:'')};
+    const req=rel?`Relação oficial de ${brA(t.data_relacao)}`:(t.requerimento?`Req. nº ${t.requerimento}`:'Requerimento sem nº no e-mail');
+    const txt=rel
+      ? `${req} · ${t.tipo_horario} · ${sit}`+(t.inicio?` · início ${brA(t.inicio)}`:'')+
+        (t.ate_previsto?` · fim ${brA(t.ate_previsto)}`:' · sem data de término')
+      : `${req} · ${t.modalidade} · ${t.meses} mês(es) · ${sit}`+
+        (t.indicado_em?` · indicado em ${brA(t.indicado_em)}`:'')+
+        (t.decidido_em?` · ${t.situacao} em ${brA(t.decidido_em)}`:'')+
+        (t.ate_previsto?` · previsão até ${brA(t.ate_previsto)}`:'');
+    const hist=(s.teletrabalho_historico||[]).slice(rel?0:undefined,rel?undefined:-1).map(h=>`${h.requerimento||'s/ nº'} (${h.situacao})`).join(', ');
+    return {cls,sit,req,txt:txt+(hist?`\nAnteriores (e-mails do ROL): ${hist}`:'')};
   }
   function ttBadge(s){const t=tele(s);return t?`<span class="fx-tt ${t.cls}" title="Teletrabalho — ${esc(t.txt)}">TT</span>`:'';}
   function filtrados(){
@@ -4766,7 +4775,7 @@ route();
     D.setores.forEach(g=>fs.filter(s=>s.setor===g).forEach(s=>{
       if(g!==gAnt){h+=`<tr class="mag-group"><td colspan="6">${esc(g)}</td></tr>`;gAnt=g;}
       const ps=s.ferias.filter(p=>noAno(p,st.ano)), fl=s.folgas.filter(p=>noAno(p,st.ano));
-      h+=`<tr><td>${esc(s.nome)}</td><td>${esc(s.setor)}</td><td>${ps.map(p=>`<span class="fx-pill ${estado(p)}" title="${brA(p.de)} a ${brA(p.ate)}${p.obs?' — '+esc(p.obs):''}">${br(p.de)}–${br(p.ate)} · ${p.dias}d${p.obs?' ⚠':''}</span>`).join('')||'<span class="mag-none">—</span>'}</td><td>${ps.reduce((n,p)=>n+p.dias,0)||'—'}</td><td>${fl.map(p=>`<span class="fx-pill fol" title="${esc(p.tipo)}">${br(p.de)}${p.ate!==p.de?'–'+br(p.ate):''}</span>`).join('')||'—'}</td><td>${(t=>t?`<span class="fx-pill tt ${t.cls}" title="${esc(t.txt)}">${esc(s.teletrabalho.requerimento||'s/ nº')} · ${esc(s.teletrabalho.modalidade.replace('Teletrabalho ',''))} · ${esc(t.sit)}</span>`:'—')(tele(s))}</td></tr>`;
+      h+=`<tr><td>${esc(s.nome)}</td><td>${esc(s.setor)}</td><td>${ps.map(p=>`<span class="fx-pill ${estado(p)}" title="${brA(p.de)} a ${brA(p.ate)}${p.obs?' — '+esc(p.obs):''}">${br(p.de)}–${br(p.ate)} · ${p.dias}d${p.obs?' ⚠':''}</span>`).join('')||'<span class="mag-none">—</span>'}</td><td>${ps.reduce((n,p)=>n+p.dias,0)||'—'}</td><td>${fl.map(p=>`<span class="fx-pill fol" title="${esc(p.tipo)}">${br(p.de)}${p.ate!==p.de?'–'+br(p.ate):''}</span>`).join('')||'—'}</td><td>${(t=>t?`<span class="fx-pill tt ${t.cls}" title="${esc(t.txt)}">${s.teletrabalho.fonte==='relação'?(s.teletrabalho.situacao==='condição especial'?'':esc(s.teletrabalho.modalidade.replace('Teletrabalho ',''))+' · '):esc(s.teletrabalho.requerimento||'s/ nº')+' · '+esc(s.teletrabalho.modalidade.replace('Teletrabalho ',''))+' · '}${esc(t.sit)}${s.teletrabalho.obs?' · '+esc(s.teletrabalho.obs.toLowerCase()):''}</span>`:'—')(tele(s))}</td></tr>`;
     }));
     $('fx-tab').innerHTML=h+'</tbody>';
   }
@@ -4782,7 +4791,7 @@ route();
   $('fx-q').oninput=e=>{st.q=e.target.value.trim();render();};
   fetch('ferias/ferias.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
     D=d; d.setores.forEach(s=>$('fx-setor').add(new Option(s,s)));
-    $('fx-note').innerHTML=`Fonte: e-mails "Solicitação de afastamento" do sistema ROL (férias, alterações, cancelamentos e folgas compensatórias), aplicados sobre a escala de 2026 do portal. Teletrabalho (selo TT): e-mails de indicação, deferimento e indeferimento do ROL${d.ultimo_email_teletrabalho?' (último em '+brA(d.ultimo_email_teletrabalho)+')':''}; a previsão de término conta os meses a partir do deferimento. As solicitações são lançadas quando chegam e podem ainda ser indeferidas. Dados atualizados automaticamente; último processamento em ${brA(d.atualizado_em)}.`;
+    $('fx-note').innerHTML=`Fonte: e-mails "Solicitação de afastamento" do sistema ROL (férias, alterações, cancelamentos e folgas compensatórias), aplicados sobre a escala de 2026 do portal. Teletrabalho (selo TT): relação oficial de teletrabalho (situação atual, com início e fim) e e-mails de indicação, deferimento e indeferimento do ROL${d.ultimo_email_teletrabalho?' (último em '+brA(d.ultimo_email_teletrabalho)+')':''}; a previsão de término conta os meses a partir do deferimento. As solicitações são lançadas quando chegam e podem ainda ser indeferidas. Dados atualizados automaticamente; último processamento em ${brA(d.atualizado_em)}.`;
     render();
   }).catch(e=>{$('fx-kpis').innerHTML=`<p style="color:#b23b3b">Não foi possível carregar ferias/ferias.json (${esc(e)}).</p>`;});
 })();
