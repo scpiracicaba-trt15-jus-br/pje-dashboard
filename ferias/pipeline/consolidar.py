@@ -17,7 +17,7 @@ Teletrabalho (base/teletrabalho.json, e-mails de indicação/deferimento/indefer
   seguinte do mesmo servidor fecha o registro. Sai em "teletrabalho" (registro mais recente) e
   "teletrabalho_historico" de cada servidor.
   A relação oficial (base/teletrabalho_relacao.json: início, fim e tipo de horário) define a situação atual,
-  salvo e-mail do ROL posterior à data da relação. Condição especial aparece como tal; deferido com fim no
+  salvo e-mail do ROL posterior ao início informado na relação. Condição especial aparece como tal; deferido com fim no
   passado aparece como "vencido em <data>".
 """
 import json, os, re, unicodedata, datetime, hashlib
@@ -160,7 +160,7 @@ def main():
             aberto['ate_previsto'] = mais_meses(e['data'], e['meses'])
 
     # Relação oficial de teletrabalho (base/teletrabalho_relacao.json): situação atual de cada servidor
-    # (início, fim, tipo de horário). Prevalece sobre os e-mails, salvo e-mail do ROL posterior à data da relação.
+    # (início, fim, tipo de horário). Prevalece sobre os e-mails, salvo e-mail do ROL posterior ao início informado na relação.
     rel_f = os.path.join(AQUI, 'base', 'teletrabalho_relacao.json')
     rel = json.load(open(rel_f, encoding='utf-8')) if os.path.exists(rel_f) else {'servidores': []}
     rel_fora = set()
@@ -203,7 +203,8 @@ def main():
         hist = sorted(p['tele'], key=lambda r: r.get('indicado_em') or r.get('decidido_em'))
         atual = hist[-1] if hist else None
         tr = p.get('tele_rel')
-        if tr and not (atual and max(atual.get('indicado_em') or '', atual.get('decidido_em') or '') > tr['data_relacao']):
+        # e-mail do ROL posterior ao início informado na relação = informação mais nova (renovação, nova indicação)
+        if tr and not (atual and max(atual.get('indicado_em') or '', atual.get('decidido_em') or '') > (tr['inicio'] or tr['data_relacao'])):
             atual = tr
         saida.append({'nome': p['nome'], 'matricula': p['matricula'], 'setor': p['setor'] or 'Não localizado no organograma',
                       'cargo': p['cargo'], 'ferias': fer, 'folgas': sorted(fol, key=lambda f: f['de']),

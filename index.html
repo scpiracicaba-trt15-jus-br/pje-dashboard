@@ -4705,10 +4705,14 @@ route();
     if(t.situacao==='condição especial'){cls='esp';sit='condição especial';}
     else if(t.situacao==='deferido'){
       if(t.ate_previsto&&dt(t.ate_previsto)<hoje){cls='venc';sit=rel?`já vencido em ${brA(t.ate_previsto)}`:'vencido';}
-      else sit=rel?(t.ate_previsto?`vigente até ${brA(t.ate_previsto)}`:'vigente'):'deferido';
+      else sit=rel?(t.ate_previsto?`vigente até ${brA(t.ate_previsto)}`:'vigente'):(t.ate_previsto?`deferido até ${brA(t.ate_previsto)}`:'deferido');
     }
     else if(t.situacao==='indeferido'){cls='ind';sit='indeferido';}
-    else {cls='pend';sit='aguardando decisão';}
+    else {
+      const ant=(s.teletrabalho_historico||[]).slice(0,-1).reverse().find(h=>h.situacao==='deferido'&&h.ate_previsto&&dt(h.ate_previsto)>=hoje);
+      if(ant){sit=`deferido até ${brA(ant.ate_previsto)} · nova indicação em análise`;}
+      else {cls='pend';sit='aguardando decisão';}
+    }
     const req=rel?`Relação oficial de ${brA(t.data_relacao)}`:(t.requerimento?`Req. nº ${t.requerimento}`:'Requerimento sem nº no e-mail');
     const txt=rel
       ? `${req} · ${t.tipo_horario} · ${sit}`+(t.inicio?` · início ${brA(t.inicio)}`:'')+
