@@ -6789,5 +6789,277 @@
   ],
   "id": "1a2317518c498fa4",
   "data": "2026-12-01"
+ },
+ {
+  "nome": "PAULA DE CARVALHO AMBAR LIMA",
+  "matricula": "46817",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-07-14",
+    "2027-07-28"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-27"
+   ]
+  ],
+  "id": "1a236e448d58c137",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARCO CESAR DE OLIVEIRA WAN MEYL",
+  "matricula": "110272",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-08-12",
+    "2027-08-13"
+   ],
+   [
+    "2027-09-08",
+    "2027-09-10"
+   ],
+   [
+    "2027-11-23",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a23761d92c92c50",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARCELO ALVES PEREIRA",
+  "matricula": "99295",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2026-02-09",
+    "2026-02-13"
+   ],
+   [
+    "2026-07-13",
+    "2026-07-19"
+   ],
+   [
+    "2026-12-01",
+    "2026-12-18"
+   ]
+  ],
+  "id": "1a23777035c4069e",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "CRISTINA CERATTI",
+  "matricula": "41971",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-01",
+    "2027-03-15"
+   ],
+   [
+    "2027-08-16",
+    "2027-08-30"
+   ]
+  ],
+  "id": "1a2378f3ac97a9c8",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARIA LUCIA RAMOS BUZON SILVA",
+  "matricula": "27898",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-11",
+    "2027-01-20"
+   ],
+   [
+    "2027-04-29",
+    "2027-05-03"
+   ],
+   [
+    "2027-07-02",
+    "2027-07-16"
+   ]
+  ],
+  "id": "1a238007016ffcf3",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARCELO ALVES PEREIRA",
+  "matricula": "99295",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2026-02-09",
+    "2026-02-13"
+   ],
+   [
+    "2026-07-13",
+    "2026-07-19"
+   ],
+   [
+    "2026-12-01",
+    "2026-12-18"
+   ]
+  ],
+  "id": "1a23800c0b80940a",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARCO CESAR DE OLIVEIRA WAN MEYL",
+  "matricula": "110272",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-08-12",
+    "2027-08-13"
+   ],
+   [
+    "2027-09-08",
+    "2027-09-10"
+   ],
+   [
+    "2027-11-23",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a23800ea373d754",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "PAULA DE CARVALHO AMBAR LIMA",
+  "matricula": "46817",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-07-14",
+    "2027-07-28"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-27"
+   ]
+  ],
+  "id": "1a238012fb7d11da",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "AGNELO WELINGTON SILVEIRA CASTRO",
+  "matricula": "90786",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2026-12-14",
+    "2026-12-14"
+   ]
+  ],
+  "id": "1a238018eaf5ed1e",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "AGUINALDO JUNIOR YAMAMOTO PERES",
+  "matricula": "22187",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2026-12-03",
+    "2026-12-03"
+   ]
+  ],
+  "id": "1a23801a84994ad9",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "LILIANA SQUARIZZI FERREIRA CANTARIM",
+  "matricula": "86096",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-02-01",
+    "2027-02-05"
+   ],
+   [
+    "2027-08-12",
+    "2027-08-26"
+   ],
+   [
+    "2027-11-03",
+    "2027-11-12"
+   ]
+  ],
+  "id": "1a23801f59a0d685",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "LEANDRO MAC FADDEN NEGRI",
+  "matricula": "81361",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-01-18",
+    "2027-01-22"
+   ],
+   [
+    "2027-07-12",
+    "2027-07-23"
+   ],
+   [
+    "2027-12-06",
+    "2027-12-18"
+   ]
+  ],
+  "id": "1a23802248496e72",
+  "data": "2026-12-02"
+ },
+ {
+  "nome": "MARIA LUCIA RAMOS BUZON SILVA",
+  "matricula": "27898",
+  "tipo": "Alteração de férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-01-11",
+    "2027-01-20"
+   ],
+   [
+    "2027-04-29",
+    "2027-05-03"
+   ],
+   [
+    "2027-07-02",
+    "2027-07-16"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-01-11",
+    "2027-01-19"
+   ],
+   [
+    "2027-04-29",
+    "2027-05-04"
+   ],
+   [
+    "2027-07-02",
+    "2027-07-16"
+   ]
+  ],
+  "id": "1a23805d111c284a",
+  "data": "2026-12-02"
  }
 ]
