@@ -1,6 +1,6 @@
 {
  "data_referencia": "2026-12-01",
- "fonte": "Sistema de Gestão de Pessoas - TRT15 (aba Teletrabalho, posição dez/2026; cadastro atualizado em 30/11/2026 16:41)",
+ "fonte": "Sistema de Gestão de Pessoas - TRT15 (aba Teletrabalho, posição dez/2026; cadastro atualizado em 30/11/2026 16:41); complementada em 02/12/2026 com a relação de teletrabalho enviada pelo diretor",
  "servidores": [
   {
    "matricula": "90786",
@@ -229,7 +229,10 @@
    "proad": "2456/2026",
    "inicio": "2026-08-13",
    "fim": "2027-08-12",
-   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO"
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "PIRACICABA"
   },
   {
    "matricula": "21822",
@@ -366,7 +369,10 @@
    "proad": "863/2026",
    "inicio": "2026-02-05",
    "fim": "2027-02-04",
-   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO"
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "REQUISITADO",
+   "cargo": "ESCRITURARIO",
+   "cidade": "PIRACICABA"
   },
   {
    "matricula": "11797",
@@ -430,7 +436,10 @@
    "proad": "11069/2025",
    "inicio": "2025-12-10",
    "fim": "2026-12-09",
-   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO PARCIAL"
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO PARCIAL",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "SUMARÉ"
   },
   {
    "matricula": "105473",
@@ -445,6 +454,76 @@
    "situacao_funcional": "EFETIVO",
    "cargo": "ANALISTA JUDICIÁRIO",
    "cidade": "LIMEIRA"
+  },
+  {
+   "matricula": "31658",
+   "nome": "ANA PAULA FERNANDES MESQUINI",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - AMERICANA",
+   "modalidade": "Integral",
+   "tipo": "Ordinário",
+   "proad": null,
+   "inicio": "2025-10-23",
+   "fim": "2026-10-22",
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "AMERICANA"
+  },
+  {
+   "matricula": "43850",
+   "nome": "BARBARA PADOVANI MINHOLO HOFFMANN",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - RIO CLARO",
+   "modalidade": "Integral",
+   "tipo": "Ordinário",
+   "proad": null,
+   "inicio": "2025-09-18",
+   "fim": "2026-09-17",
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "REQUISITADO",
+   "cargo": "AUXILIAR DE ADMINISTRACAO",
+   "cidade": "RIO CLARO"
+  },
+  {
+   "matricula": "28614",
+   "nome": "JOSE CARLOS MERCE",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - AMERICANA",
+   "modalidade": "Integral",
+   "tipo": "Ordinário",
+   "proad": null,
+   "inicio": "2026-07-24",
+   "fim": "2027-07-23",
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "AMERICANA"
+  },
+  {
+   "matricula": "22195",
+   "nome": "MILTON ROBERTO DA SILVA",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - SANTA BÁRBARA D'OESTE",
+   "modalidade": "Integral",
+   "tipo": "Ordinário",
+   "proad": null,
+   "inicio": "2025-10-16",
+   "fim": "2026-10-15",
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "ANALISTA JUDICIÁRIO",
+   "cidade": "SANTA BÁRBARA D'OESTE"
+  },
+  {
+   "matricula": "44423",
+   "nome": "ROMILDA MARIA DE ARRUDA GERMANO",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA",
+   "modalidade": "Integral",
+   "tipo": "Ordinário",
+   "proad": null,
+   "inicio": "2025-12-01",
+   "fim": "2026-11-30",
+   "tipo_horario": "DISPENSADO DE MARCAÇÕES - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "PIRACICABA"
   }
  ]
 }
