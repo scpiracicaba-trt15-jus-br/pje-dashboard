@@ -7201,5 +7201,19 @@
   ],
   "id": "1a23d11002866caf",
   "data": "2026-12-03"
+ },
+ {
+  "nome": "ROBERTA RODRIGUES URBANO",
+  "matricula": "81230",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2027-01-07",
+    "2027-01-08"
+   ]
+  ],
+  "id": "1a2500975f41ff6c",
+  "data": "2026-12-07"
  }
 ]
