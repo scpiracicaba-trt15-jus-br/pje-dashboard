@@ -7215,5 +7215,59 @@
   ],
   "id": "1a2500975f41ff6c",
   "data": "2026-12-07"
+ },
+ {
+  "nome": "JAILTON LEITE DA SILVA",
+  "matricula": "98485",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-29",
+    "2027-04-08"
+   ],
+   [
+    "2027-09-08",
+    "2027-09-17"
+   ],
+   [
+    "2027-12-09",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a25beb95b90a753",
+  "data": "2026-12-09"
+ },
+ {
+  "nome": "LEANDRO JOSE CHRISTOFOLETTI",
+  "matricula": "95818",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-08-11",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-04"
+   ]
+  ],
+  "id": "1a25bbae93c1a676",
+  "data": "2026-12-09"
+ },
+ {
+  "nome": "GABRIELA SUEMI IGUEI DOS SANTOS",
+  "matricula": "105759",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-02-15",
+    "2027-03-16"
+   ]
+  ],
+  "id": "1a25b3dcc1c9073a",
+  "data": "2026-12-09"
  }
 ]

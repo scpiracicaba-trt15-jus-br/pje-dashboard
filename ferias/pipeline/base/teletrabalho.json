@@ -691,5 +691,32 @@
   "id": "1a232023d67e9e72",
   "data": "2026-12-01",
   "data_hora": "2026-12-01T14:28:52Z"
+ },
+ {
+  "evento": "deferimento",
+  "nome": "MILTON ROBERTO DA SILVA",
+  "meses": 12,
+  "modalidade": "Teletrabalho Total",
+  "id": "1a25aae9960747ee",
+  "data": "2026-12-09",
+  "data_hora": "2026-12-09T12:02:00Z"
+ },
+ {
+  "evento": "deferimento",
+  "nome": "BARBARA PADOVANI MINHOLO HOFFMANN",
+  "meses": 12,
+  "modalidade": "Teletrabalho Total",
+  "id": "1a25ab06490848d6",
+  "data": "2026-12-09",
+  "data_hora": "2026-12-09T12:03:57Z"
+ },
+ {
+  "evento": "deferimento",
+  "nome": "THAYANE CRISCIA SOUTO DE OLIVEIRA",
+  "meses": 12,
+  "modalidade": "Teletrabalho Total",
+  "id": "1a25ab7e773e70bb",
+  "data": "2026-12-09",
+  "data_hora": "2026-12-09T12:12:10Z"
  }
 ]
