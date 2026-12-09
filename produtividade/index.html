@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtividade 2026 — SC Piracicaba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#0a1628;--navy-mid:#122240;--navy-soft:#1b3560;--gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f5e8c4;
+  --cream:#faf7f0;--white:#fff;--text:#0a1628;--text-mid:#2d4470;--muted:#5e7099;--border:rgba(10,22,40,.12);
+  --hl:#fbf1d6;--radius:8px;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--grid:rgba(10,22,40,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.5}
+nav{background:var(--navy);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:50}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.brand{color:var(--white);text-decoration:none;font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem}
+.brand span{color:var(--gold-light)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{color:#cfd7e6;text-decoration:none;font-size:.85rem;padding:6px 10px;border-radius:6px}
+.nav-links a:hover{background:var(--navy-soft);color:var(--white)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%);color:var(--white);padding:28px 0 24px}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.2}
+.hero p{color:#cfd7e6;margin-top:6px;font-size:.95rem;max-width:900px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.4);color:var(--gold-pale);padding:5px 12px;border-radius:999px;font-size:.82rem}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0 6px}
+.controls label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:4px;font-weight:500}
+select{font-family:inherit;font-size:.92rem;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 8px}
+.kpi{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:var(--radius);padding:12px 14px}
+.kpi .lbl{font-size:.78rem;color:var(--muted);font-weight:500}
+.kpi .val{font-family:'Fraunces',serif;font-size:1.65rem;font-weight:700;color:var(--navy);line-height:1.2;margin-top:2px}
+.kpi .sub{font-size:.8rem;color:var(--text-mid);margin-top:4px}
+.kpi.muted{border-top-color:#9aa4b8}
+section{margin:26px 0}
+section h2{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--navy);margin-bottom:4px}
+.lead{color:var(--text-mid);font-size:.9rem;margin-bottom:12px;max-width:900px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.card h3{font-size:.95rem;color:var(--navy);margin-bottom:8px}
+.chart-box{position:relative;height:330px}
+.chart-box.tall{height:420px}
+.caption{background:var(--gold-pale);border-left:4px solid var(--gold);padding:10px 14px;border-radius:4px;font-size:.9rem;margin:12px 0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.seg button{border:none;background:var(--white);padding:6px 12px;font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--text-mid)}
+.seg button.on{background:var(--navy);color:var(--white)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--text-mid);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th{background:var(--navy);color:var(--white);font-weight:500;padding:7px 8px;text-align:right;white-space:nowrap}
+th.l,td.l{text-align:left}
+td{padding:5px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+tr.grp td{background:#eef0f4;font-weight:700}
+tr.tot td{background:var(--hl);font-weight:700}
+tr.sel td{outline:2px solid var(--gold);outline-offset:-2px}
+td.esc{color:var(--muted)}
+.notes{font-size:.82rem;color:var(--text-mid);border-top:1px solid var(--border);padding:16px 0 40px;margin-top:20px}
+.notes li{margin:4px 0 4px 18px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+@media (max-width:640px){.nav-links{display:none}select{min-width:0;width:100%}.controls label{flex:1 1 100%}.chart-box{height:280px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner">
+  <a class="brand" href="../">SC <span>Piracicaba</span> · Portal Interno</a>
+  <div class="nav-links">
+    <a href="#mensal">Mês a mês</a><a href="#atividades">Atividades</a><a href="#comparativo">Comparativo</a><a href="#tabela">Tabela</a><a href="../estatisticas/">Estatísticas</a><a href="../">← Voltar ao portal</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Produtividade 2026 — Secretaria Conjunta de Piracicaba</h1>
+  <p>Atos praticados pelas equipes em cada órgão julgador (CON, LIQ, EXE, DAM e DIVEX), mês a mês e por tipo de atividade. Painel agregado por unidade, sem identificação de servidores.</p>
+  <div class="meta">
+    <span class="pill" id="pill-periodo">—</span>
+    <span class="pill">Escaninho fora do total</span>
+    <span class="pill" id="pill-fonte">—</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="controls">
+    <label>Unidade
+      <select id="sel"></select>
+    </label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="caption" id="destaque"></div>
+
+  <section id="mensal">
+    <h2>Mês a mês</h2>
+    <p class="lead" id="mensal-lead"></p>
+    <div class="card"><div class="chart-box"><canvas id="c-mensal" role="img" aria-label="Atos por mês da unidade selecionada"></canvas></div></div>
+  </section>
+
+  <section id="atividades">
+    <h2>Por tipo de atividade</h2>
+    <p class="lead">Distribuição dos atos de janeiro a novembro entre os 15 tipos de atividade (agrupando os códigos do SAO). Passe o mouse para ver a quantidade e o percentual.</p>
+    <div class="card"><div class="chart-box tall"><canvas id="c-ativ" role="img" aria-label="Atos por tipo de atividade da unidade selecionada"></canvas></div></div>
+  </section>
+
+  <section id="comparativo">
+    <h2>Comparativo entre as unidades</h2>
+    <p class="lead">Cada cor representa um grupo (CON, LIQ, EXE e DAM/DIVEX). Clique numa barra para abrir a unidade.</p>
+    <div class="legend" id="leg-grupos"></div>
+    <div class="grid2">
+      <div class="card"><h3>Total de atos por OJ (jan a nov)</h3><div class="chart-box"><canvas id="c-oj" role="img" aria-label="Total de atos por órgão julgador"></canvas></div></div>
+      <div class="card"><h3>Evolução mensal por grupo</h3><div class="chart-box"><canvas id="c-grupos" role="img" aria-label="Atos por mês de cada grupo"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="tabela">
+    <h2>Tabela mês a mês</h2>
+    <p class="lead">Mesmos números dos gráficos. A coluna de escaninho é só informativa e não entra no total.</p>
+    <div class="tbl-wrap"><table id="tbl"></table></div>
+  </section>
+
+  <div class="notes">
+    <strong>Notas</strong>
+    <ul>
+      <li>Fonte: PJe/SAO — 1º Grau — TRT15 — Produtividade Analítico Teletrabalho (SAO15-RPT2), consultado por órgão julgador e por mês.</li>
+      <li>Contam os atos dos servidores, gestores e estagiários da Secretaria Conjunta (organograma out/2026) em cada OJ. Atos de magistrados não entram.</li>
+      <li>O <strong>escaninho</strong> (movimentações de documentos no escaninho) não entra no total nem nos gráficos de atividade; aparece só como informação.</li>
+      <li>Quantidade de atos não mede complexidade: minutas de decisão e sentença pesam mais que movimentações. Use o painel para acompanhar tendências, não para comparar pessoas.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+const fmt=n=>n.toLocaleString('pt-BR');
+const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const GCOL={"CON":"#257de0","LIQ":"#f47230","EXE":"#00b894","DAM/DIVEX":"#f2a600"};
+const MAIN="#257de0", INK="#2d4470", MUTED="#5e7099", GRID="rgba(10,22,40,.08)";
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.color=MUTED;
+let D,charts={};
+const grpOf=o=>Object.keys(D.grupos).find(g=>D.grupos[g].includes(o));
+const sumArr=(a,b)=>a.map((x,i)=>x+b[i]);
+function unit(key){
+  let ojs=key==='SC'?Object.keys(D.ojs):(D.grupos[key]||[key]);
+  let m=Array(11).fill(0),c=Array(15).fill(0),esc=0;
+  ojs.forEach(o=>{m=sumArr(m,D.ojs[o].m);c=sumArr(c,D.ojs[o].c);esc+=D.ojs[o].esc});
+  return {ojs,m,c,esc,tot:m.reduce((a,b)=>a+b,0)};
+}
+const label=k=>k==='SC'?'Toda a Secretaria Conjunta':(D.grupos[k]?'Grupo '+k+' ('+D.grupos[k].join(' + ')+')':k+' - Piracicaba');
+const MES=()=>D.meses.map(m=>m+'/26');
+function tip(extra){return {backgroundColor:'#0a1628',titleColor:'#fff',bodyColor:'#e8ecf4',padding:10,cornerRadius:6,displayColors:false,callbacks:extra||{}}}
+
+function render(){
+  const k=document.getElementById('sel').value, u=unit(k);
+  const media=u.tot/11, imax=u.m.indexOf(Math.max(...u.m)), imin=u.m.indexOf(Math.min(...u.m));
+  const ci=u.c.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+  const q1=u.m.slice(0,6).reduce((a,b)=>a+b,0)/6, q2=u.m.slice(6).reduce((a,b)=>a+b,0)/5;
+  const sc=unit('SC');
+  document.getElementById('kpis').innerHTML=`
+   <div class="kpi"><div class="lbl">Total de atos (jan–nov)</div><div class="val">${fmt(u.tot)}</div><div class="sub">${k==='SC'?'10 órgãos julgadores':pct(u.tot/sc.tot)+' do total da SC'}</div></div>
+   <div class="kpi"><div class="lbl">Média mensal</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">atos por mês</div></div>
+   <div class="kpi"><div class="lbl">Mês de maior produção</div><div class="val">${D.meses[imax]}/26</div><div class="sub">${fmt(u.m[imax])} atos · menor: ${D.meses[imin]} (${fmt(u.m[imin])})</div></div>
+   <div class="kpi"><div class="lbl">Atividade principal</div><div class="val" style="font-size:1.25rem">${D.cats[ci[0][1]]}</div><div class="sub">${pct(ci[0][0]/u.tot)} dos atos · depois ${D.cats[ci[1][1]]}</div></div>
+   <div class="kpi muted"><div class="lbl">Escaninho (fora do total)</div><div class="val">${fmt(u.esc)}</div><div class="sub">movimentações, só informativo</div></div>`;
+  const var2=(q2/q1-1);
+  document.getElementById('destaque').innerHTML=`<strong>${label(k)}:</strong> média de ${fmt(Math.round(q2))} atos/mês de julho a novembro, ${var2>=0?'alta':'queda'} de ${pct(Math.abs(var2))} em relação ao 1º semestre (${fmt(Math.round(q1))}/mês). As atividades que mais pesam são ${D.cats[ci[0][1]].toLowerCase()} (${pct(ci[0][0]/u.tot)}), ${D.cats[ci[1][1]].toLowerCase()} (${pct(ci[1][0]/u.tot)}) e ${D.cats[ci[2][1]].toLowerCase()} (${pct(ci[2][0]/u.tot)}).`;
+  document.getElementById('mensal-lead').textContent=`Atos por mês em ${label(k)}. A linha tracejada é a média do período (${fmt(Math.round(media))}).`;
+  // monthly
+  const dm={labels:MES(),datasets:[{type:'bar',label:'Atos',data:u.m,backgroundColor:MAIN,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:46,order:2},
+     {type:'line',label:'Média do período',data:Array(11).fill(Math.round(media)),borderColor:INK,borderWidth:2,borderDash:[6,4],pointRadius:0,pointHitRadius:0,order:1}]};
+  upd('c-mensal',{data:dm,options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:tip({label:c=>c.dataset.label+': '+fmt(c.parsed.y)})},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
+  // activities
+  const ord=ci.filter(x=>x[0]>0);
+  upd('c-ativ',{type:'bar',data:{labels:ord.map(x=>D.cats[x[1]]),datasets:[{data:ord.map(x=>x[0]),backgroundColor:MAIN,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tip({label:c=>fmt(c.parsed.x)+' atos ('+pct(c.parsed.x/u.tot)+')'})},
+    scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}}});
+  // highlight in comparativo + table
+  const sel=new Set(u.ojs);
+  const oj=charts['c-oj'];
+  if(oj){oj.data.datasets[0].backgroundColor=Object.keys(D.ojs).map(o=>GCOL[grpOf(o)]+(k==='SC'||sel.has(o)?'':'55'));oj.update('none')}
+  document.querySelectorAll('#tbl tr[data-oj]').forEach(tr=>tr.classList.toggle('sel',k!=='SC'&&sel.has(tr.dataset.oj)));
+  history.replaceState(null,'','#'+encodeURIComponent(k));
+}
+function upd(id,cfg){
+  if(charts[id]){const c=charts[id];c.data=cfg.data;c.options=cfg.options;c.update();return}
+  charts[id]=new Chart(document.getElementById(id),Object.assign({type:'bar'},cfg));
+}
+function staticCharts(){
+  const ojs=Object.keys(D.ojs);
+  document.getElementById('leg-grupos').innerHTML=Object.keys(GCOL).map(g=>`<span><i style="background:${GCOL[g]}"></i>${g}</span>`).join('');
+  charts['c-oj']=new Chart(document.getElementById('c-oj'),{type:'bar',data:{labels:ojs,datasets:[{data:ojs.map(o=>D.ojs[o].m.reduce((a,b)=>a+b,0)),backgroundColor:ojs.map(o=>GCOL[grpOf(o)]),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:40}]},
+    options:{maintainAspectRatio:false,onClick:(e,el)=>{if(el.length){document.getElementById('sel').value=ojs[el[0].index];render();document.getElementById('mensal').scrollIntoView({behavior:'smooth'})}},
+      onHover:(e,el)=>{e.native.target.style.cursor=el.length?'pointer':'default'},
+      plugins:{legend:{display:false},tooltip:tip({title:c=>c[0].label+' ('+grpOf(c[0].label)+')',label:c=>fmt(c.parsed.y)+' atos · escaninho '+fmt(D.ojs[c.label].esc)})},
+      scales:{x:{grid:{display:false},ticks:{color:INK}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
+  const gs=Object.keys(D.grupos);
+  charts['c-grupos']=new Chart(document.getElementById('c-grupos'),{type:'line',data:{labels:MES(),datasets:gs.map(g=>({label:g,data:unit(g).m,borderColor:GCOL[g],backgroundColor:GCOL[g],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBorderColor:'#fff',pointBorderWidth:2,tension:.2}))},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:Object.assign(tip({label:c=>c.dataset.label+': '+fmt(c.parsed.y)}),{displayColors:true,boxPadding:4})},
+      scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
+  // table
+  let h='<tr><th class="l">Unidade</th>'+MES().map(m=>`<th>${m}</th>`).join('')+'<th>Total</th><th>Escaninho*</th></tr>';
+  const row=(name,u,cls,oj)=>`<tr class="${cls||''}" ${oj?`data-oj="${oj}"`:''}><td class="l">${name}</td>${u.m.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><strong>${fmt(u.tot)}</strong></td><td class="esc">${fmt(u.esc)}</td></tr>`;
+  gs.forEach(g=>{D.grupos[g].forEach(o=>h+=row(o,unit(o),'',o));h+=row('Grupo '+g,unit(g),'grp')});
+  h+=row('Secretaria Conjunta',unit('SC'),'tot');
+  document.getElementById('tbl').innerHTML=h;
+}
+fetch('dados.json').then(r=>r.json()).then(j=>{
+  D=j;
+  document.getElementById('pill-periodo').textContent='Período: '+D.periodo;
+  document.getElementById('pill-fonte').textContent='SAO · consulta em '+D.consulta;
+  const s=document.getElementById('sel');
+  let o='<option value="SC">Toda a Secretaria Conjunta</option>';
+  Object.keys(D.grupos).forEach(g=>{o+=`<optgroup label="${g}"><option value="${g}">Grupo ${g} (todos)</option>`+D.grupos[g].map(x=>`<option value="${x}">${x} - Piracicaba</option>`).join('')+'</optgroup>'});
+  s.innerHTML=o;
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&[...s.options].some(x=>x.value===h))s.value=h;
+  s.onchange=render;
+  staticCharts();render();
+});
+</script>
+</body>
+</html>
