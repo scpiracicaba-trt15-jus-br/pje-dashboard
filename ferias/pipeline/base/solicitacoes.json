@@ -7269,5 +7269,105 @@
   ],
   "id": "1a25b3dcc1c9073a",
   "data": "2026-12-09"
+ },
+ {
+  "nome": "NILTON RAFAEL DE BARROS SILVA",
+  "matricula": "85723",
+  "tipo": "Alteração de Férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-03-01",
+    "2027-03-05"
+   ],
+   [
+    "2027-06-29",
+    "2027-07-08"
+   ],
+   [
+    "2027-12-03",
+    "2027-12-17"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-02-01",
+    "2027-02-05"
+   ],
+   [
+    "2027-06-29",
+    "2027-07-08"
+   ],
+   [
+    "2027-12-03",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a261be78b3a720d",
+  "data": "2026-12-10"
+ },
+ {
+  "nome": "MICHEL AQUINO DE SOUZA",
+  "matricula": "108731",
+  "tipo": "Prorrogação da Licença Paternidade",
+  "categoria": "outro",
+  "periodos": [
+   [
+    "2026-12-09",
+    "2026-12-23"
+   ]
+  ],
+  "id": "1a260f7c22a202d1",
+  "data": "2026-12-10"
+ },
+ {
+  "nome": "MICHEL AQUINO DE SOUZA",
+  "matricula": "108731",
+  "tipo": "Licença paternidade",
+  "categoria": "outro",
+  "periodos": [
+   [
+    "2026-12-04",
+    "2026-12-08"
+   ]
+  ],
+  "id": "1a260f785ad3f522",
+  "data": "2026-12-10"
+ },
+ {
+  "nome": "FERNANDA GODOY D AVILA",
+  "matricula": "96300",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-15",
+    "2027-03-23"
+   ],
+   [
+    "2027-06-28",
+    "2027-07-08"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-22"
+   ]
+  ],
+  "id": "1a260d29ded73cef",
+  "data": "2026-12-10"
+ },
+ {
+  "nome": "CELSO DE ARRUDA MOREIRA",
+  "matricula": "9989",
+  "tipo": "Folga compensatória de dias trabalhados em Eleição",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2026-12-09",
+    "2026-12-10"
+   ]
+  ],
+  "id": "1a25de5fb0f95273",
+  "data": "2026-12-10"
  }
 ]
