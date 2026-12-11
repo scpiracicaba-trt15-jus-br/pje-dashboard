@@ -7369,5 +7369,55 @@
   ],
   "id": "1a25de5fb0f95273",
   "data": "2026-12-10"
+ },
+ {
+  "nome": "ROBERTA RODRIGUES URBANO",
+  "matricula": "81230",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2027-01-07",
+    "2027-01-08"
+   ]
+  ],
+  "id": "1a2630bf8b9b40ca",
+  "data": "2026-12-11"
+ },
+ {
+  "nome": "ANTONIO ABEL DE LUCCA JUNIOR",
+  "matricula": "51330",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-01",
+    "2027-03-05"
+   ],
+   [
+    "2027-06-28",
+    "2027-07-17"
+   ],
+   [
+    "2027-12-13",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a264bc7b573d661",
+  "data": "2026-12-11"
+ },
+ {
+  "nome": "FABIO PEREIRA DA SILVA",
+  "matricula": "88650",
+  "tipo": "Folga compensatória de dias trabalhados em Eleição",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2026-12-09",
+    "2026-12-09"
+   ]
+  ],
+  "id": "1a265f858a1a1fbb",
+  "data": "2026-12-11"
  }
 ]
