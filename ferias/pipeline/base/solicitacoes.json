@@ -7419,5 +7419,91 @@
   ],
   "id": "1a265f858a1a1fbb",
   "data": "2026-12-11"
+ },
+ {
+  "nome": "JAILTON LEITE DA SILVA",
+  "matricula": "98485",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-29",
+    "2027-04-08"
+   ],
+   [
+    "2027-09-08",
+    "2027-09-17"
+   ],
+   [
+    "2027-12-09",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a2727f8f0502438",
+  "data": "2026-12-14"
+ },
+ {
+  "nome": "LEANDRO JOSE CHRISTOFOLETTI",
+  "matricula": "95818",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-08-11",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-04"
+   ]
+  ],
+  "id": "1a272800a794743d",
+  "data": "2026-12-14"
+ },
+ {
+  "nome": "LEANDRO MAC FADDEN NEGRI",
+  "matricula": "81361",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2027-01-07",
+    "2027-01-07"
+   ]
+  ],
+  "id": "1a2747b703578f35",
+  "data": "2026-12-14"
+ },
+ {
+  "nome": "LEANDRO JOSE CHRISTOFOLETTI",
+  "matricula": "95818",
+  "tipo": "Alteração de férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-08-11",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-04"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-05-03",
+    "2027-05-10"
+   ],
+   [
+    "2027-08-16",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-01"
+   ]
+  ],
+  "id": "1a27599a9a53cf8c",
+  "data": "2026-12-14"
  }
 ]
