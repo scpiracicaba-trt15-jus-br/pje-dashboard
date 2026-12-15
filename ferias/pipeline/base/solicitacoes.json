@@ -7505,5 +7505,159 @@
   ],
   "id": "1a27599a9a53cf8c",
   "data": "2026-12-14"
+ },
+ {
+  "nome": "LEANDRO MAC FADDEN NEGRI",
+  "matricula": "81361",
+  "tipo": "Folga compensatória de dias trabalhados em Plantão Judiciário",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2027-01-07",
+    "2027-01-07"
+   ]
+  ],
+  "id": "1a27a15bfbba115a",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "FABIO PEREIRA DA SILVA",
+  "matricula": "88650",
+  "tipo": "Folga compensatória de dias trabalhados em Eleição",
+  "categoria": "folga",
+  "periodos": [
+   [
+    "2026-12-09",
+    "2026-12-09"
+   ]
+  ],
+  "id": "1a27a16060f48990",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "ANTONIO ABEL DE LUCCA JUNIOR",
+  "matricula": "51330",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-01",
+    "2027-03-05"
+   ],
+   [
+    "2027-06-28",
+    "2027-07-17"
+   ],
+   [
+    "2027-12-13",
+    "2027-12-17"
+   ]
+  ],
+  "id": "1a27a169de494b8c",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "FERNANDA GODOY D AVILA",
+  "matricula": "96300",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-03-15",
+    "2027-03-23"
+   ],
+   [
+    "2027-06-28",
+    "2027-07-08"
+   ],
+   [
+    "2027-10-13",
+    "2027-10-22"
+   ]
+  ],
+  "id": "1a27a1722c62e3de",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "GABRIELA SUEMI IGUEI DOS SANTOS",
+  "matricula": "105759",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-02-15",
+    "2027-03-16"
+   ]
+  ],
+  "id": "1a27a177805b6885",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "JOSE ADRIANO FIORI",
+  "matricula": "103470",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-05-31",
+    "2027-06-14"
+   ],
+   [
+    "2027-10-14",
+    "2027-10-28"
+   ]
+  ],
+  "id": "1a27a17bbeaa53bb",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "LEANDRO JOSE CHRISTOFOLETTI",
+  "matricula": "95818",
+  "tipo": "Alteração de Férias",
+  "categoria": "alteracao",
+  "orig": [
+   [
+    "2027-08-11",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-04"
+   ]
+  ],
+  "novo": [
+   [
+    "2027-05-03",
+    "2027-05-10"
+   ],
+   [
+    "2027-08-16",
+    "2027-08-27"
+   ],
+   [
+    "2027-11-22",
+    "2027-12-01"
+   ]
+  ],
+  "id": "1a27aee96b489597",
+  "data": "2026-12-15"
+ },
+ {
+  "nome": "DANIEL CARLOS ALVES DE PILLA",
+  "matricula": "51110",
+  "tipo": "Férias",
+  "categoria": "ferias",
+  "periodos": [
+   [
+    "2027-05-03",
+    "2027-05-12"
+   ],
+   [
+    "2027-11-17",
+    "2027-12-06"
+   ]
+  ],
+  "id": "1a27b5d800b13889",
+  "data": "2026-12-15"
  }
 ]
