@@ -18,6 +18,7 @@ Magistrados** (`index.html`, tabela `#ferias-mag-table`, fonte satelites.trt15.j
 - Todos os juízes da vara afastados → mantém a base e avisa (verificar substituto).
 - Vara com nome fora da base (substituto lançado à mão no `juizos.json`) não é alterada; só avisa.
 - Vara diferente da base sem afastamento e sem registro em `estado.json` = ajuste manual: é preservada, com aviso.
+- Magistrados fora da escala das varas (Simetria, outras SCs, substituindo no TRT) não alteram o `juizos.json`; os afastados saem em `afastados_hoje_outros`, usado para lançar a aba JUÍZOS do Portal da Transparência.
 - Aviso se a tabela do site estiver com "Atualizado em" há mais de 7 dias.
 
 ```bash

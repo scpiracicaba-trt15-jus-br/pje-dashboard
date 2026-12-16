@@ -109,12 +109,22 @@ def main():
         if (ref - d_at).days > 7:
             avisos.append(f'A tabela de magistrados do site está com data de {atualizado} (mais de 7 dias)')
 
+    # Demais magistrados da tabela (Simetria, outras SCs, substituindo no TRT): não mudam o juizos.json,
+    # mas são lançados na aba JUÍZOS do Portal da Transparência.
+    na_base = {ler_site.norm(n) for v, js in base.items() if v != POSTOS for n in js}
+    outros = []
+    for k, m in mags.items():
+        if k in na_base: continue
+        p = next((p for p in m['periodos'] if p['de'] <= ref <= p['ate']), None)
+        if p: outros.append(f'{m["nome"]} ({m["varas"][0]}) — {p["tipo"]} {br(p["de"])} a {br(p["ate"])}')
+
     if mud:
         open(JUIZOS, 'w', encoding='utf-8').write(fmt(novo))
         json.loads(open(JUIZOS, encoding='utf-8').read())  # valida
     json.dump(estado, open(ESTADO, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps({'data': ref.isoformat(), 'tabela_site_atualizada_em': atualizado,
-                      'mudancas': mud, 'afastados_hoje': afastados_hoje, 'avisos': avisos},
+                      'mudancas': mud, 'afastados_hoje': afastados_hoje,
+                      'afastados_hoje_outros': outros, 'avisos': avisos},
                      ensure_ascii=False, indent=1))
 
 
