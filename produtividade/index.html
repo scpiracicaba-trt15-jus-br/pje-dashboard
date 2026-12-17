@@ -102,7 +102,7 @@ td.esc{color:var(--muted)}
 
   <section id="atividades">
     <h2>Por tipo de atividade</h2>
-    <p class="lead">Distribuição dos atos de janeiro a novembro entre os 15 tipos de atividade (agrupando os códigos do SAO). Passe o mouse para ver a quantidade e o percentual.</p>
+    <p class="lead">Distribuição dos atos do período (janeiro a 17 de dezembro) entre os 15 tipos de atividade (agrupando os códigos do SAO). Passe o mouse para ver a quantidade e o percentual.</p>
     <div class="card"><div class="chart-box tall"><canvas id="c-ativ" role="img" aria-label="Atos por tipo de atividade da unidade selecionada"></canvas></div></div>
   </section>
 
@@ -111,7 +111,7 @@ td.esc{color:var(--muted)}
     <p class="lead">Cada cor representa um grupo (CON, LIQ, EXE e DAM/DIVEX). Clique numa barra para abrir a unidade.</p>
     <div class="legend" id="leg-grupos"></div>
     <div class="grid2">
-      <div class="card"><h3>Total de atos por OJ (jan a nov)</h3><div class="chart-box"><canvas id="c-oj" role="img" aria-label="Total de atos por órgão julgador"></canvas></div></div>
+      <div class="card"><h3>Total de atos por OJ (jan a 17/dez)</h3><div class="chart-box"><canvas id="c-oj" role="img" aria-label="Total de atos por órgão julgador"></canvas></div></div>
       <div class="card"><h3>Evolução mensal por grupo</h3><div class="chart-box"><canvas id="c-grupos" role="img" aria-label="Atos por mês de cada grupo"></canvas></div></div>
     </div>
   </section>
@@ -125,6 +125,7 @@ td.esc{color:var(--muted)}
   <div class="notes">
     <strong>Notas</strong>
     <ul>
+      <li>* Dezembro é parcial (atos de 01 a 17/12/2026) e fica fora da média mensal e da comparação de semestres.</li>
       <li>Fonte: PJe/SAO — 1º Grau — TRT15 — Produtividade Analítico Teletrabalho (SAO15-RPT2), consultado por órgão julgador e por mês.</li>
       <li>Contam os atos dos servidores, gestores e estagiários da Secretaria Conjunta (organograma out/2026) em cada OJ. Atos de magistrados não entram.</li>
       <li>O <strong>escaninho</strong> (movimentações de documentos no escaninho) não entra no total nem nos gráficos de atividade; aparece só como informação.</li>
@@ -144,32 +145,33 @@ const grpOf=o=>Object.keys(D.grupos).find(g=>D.grupos[g].includes(o));
 const sumArr=(a,b)=>a.map((x,i)=>x+b[i]);
 function unit(key){
   let ojs=key==='SC'?Object.keys(D.ojs):(D.grupos[key]||[key]);
-  let m=Array(11).fill(0),c=Array(15).fill(0),esc=0;
+  let m=Array(D.meses.length).fill(0),c=Array(15).fill(0),esc=0;
   ojs.forEach(o=>{m=sumArr(m,D.ojs[o].m);c=sumArr(c,D.ojs[o].c);esc+=D.ojs[o].esc});
   return {ojs,m,c,esc,tot:m.reduce((a,b)=>a+b,0)};
 }
 const label=k=>k==='SC'?'Toda a Secretaria Conjunta':(D.grupos[k]?'Grupo '+k+' ('+D.grupos[k].join(' + ')+')':k+' - Piracicaba');
-const MES=()=>D.meses.map(m=>m+'/26');
+const NC=()=>D.completos||D.meses.length;
+const MES=()=>D.meses.map((m,i)=>m+'/26'+(i>=NC()?'*':''));
 function tip(extra){return {backgroundColor:'#0a1628',titleColor:'#fff',bodyColor:'#e8ecf4',padding:10,cornerRadius:6,displayColors:false,callbacks:extra||{}}}
 
 function render(){
   const k=document.getElementById('sel').value, u=unit(k);
-  const media=u.tot/11, imax=u.m.indexOf(Math.max(...u.m)), imin=u.m.indexOf(Math.min(...u.m));
+  const nc=NC(), mc=u.m.slice(0,nc), media=mc.reduce((a,b)=>a+b,0)/nc, imax=u.m.indexOf(Math.max(...mc)), imin=u.m.indexOf(Math.min(...mc));
   const ci=u.c.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
-  const q1=u.m.slice(0,6).reduce((a,b)=>a+b,0)/6, q2=u.m.slice(6).reduce((a,b)=>a+b,0)/5;
+  const q1=u.m.slice(0,6).reduce((a,b)=>a+b,0)/6, q2=u.m.slice(6,nc).reduce((a,b)=>a+b,0)/(nc-6);
   const sc=unit('SC');
   document.getElementById('kpis').innerHTML=`
-   <div class="kpi"><div class="lbl">Total de atos (jan–nov)</div><div class="val">${fmt(u.tot)}</div><div class="sub">${k==='SC'?'10 órgãos julgadores':pct(u.tot/sc.tot)+' do total da SC'}</div></div>
-   <div class="kpi"><div class="lbl">Média mensal</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">atos por mês</div></div>
+   <div class="kpi"><div class="lbl">Total de atos (jan–dez*)</div><div class="val">${fmt(u.tot)}</div><div class="sub">${k==='SC'?'10 órgãos julgadores':pct(u.tot/sc.tot)+' do total da SC'}</div></div>
+   <div class="kpi"><div class="lbl">Média mensal</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">atos por mês (meses completos)</div></div>
    <div class="kpi"><div class="lbl">Mês de maior produção</div><div class="val">${D.meses[imax]}/26</div><div class="sub">${fmt(u.m[imax])} atos · menor: ${D.meses[imin]} (${fmt(u.m[imin])})</div></div>
    <div class="kpi"><div class="lbl">Atividade principal</div><div class="val" style="font-size:1.25rem">${D.cats[ci[0][1]]}</div><div class="sub">${pct(ci[0][0]/u.tot)} dos atos · depois ${D.cats[ci[1][1]]}</div></div>
    <div class="kpi muted"><div class="lbl">Escaninho (fora do total)</div><div class="val">${fmt(u.esc)}</div><div class="sub">movimentações, só informativo</div></div>`;
   const var2=(q2/q1-1);
-  document.getElementById('destaque').innerHTML=`<strong>${label(k)}:</strong> média de ${fmt(Math.round(q2))} atos/mês de julho a novembro, ${var2>=0?'alta':'queda'} de ${pct(Math.abs(var2))} em relação ao 1º semestre (${fmt(Math.round(q1))}/mês). As atividades que mais pesam são ${D.cats[ci[0][1]].toLowerCase()} (${pct(ci[0][0]/u.tot)}), ${D.cats[ci[1][1]].toLowerCase()} (${pct(ci[1][0]/u.tot)}) e ${D.cats[ci[2][1]].toLowerCase()} (${pct(ci[2][0]/u.tot)}).`;
-  document.getElementById('mensal-lead').textContent=`Atos por mês em ${label(k)}. A linha tracejada é a média do período (${fmt(Math.round(media))}).`;
+  document.getElementById('destaque').innerHTML=`<strong>${label(k)}:</strong> média de ${fmt(Math.round(q2))} atos/mês de julho a ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][nc-1]}, ${var2>=0?'alta':'queda'} de ${pct(Math.abs(var2))} em relação ao 1º semestre (${fmt(Math.round(q1))}/mês). As atividades que mais pesam são ${D.cats[ci[0][1]].toLowerCase()} (${pct(ci[0][0]/u.tot)}), ${D.cats[ci[1][1]].toLowerCase()} (${pct(ci[1][0]/u.tot)}) e ${D.cats[ci[2][1]].toLowerCase()} (${pct(ci[2][0]/u.tot)}).`;
+  document.getElementById('mensal-lead').textContent=`Atos por mês em ${label(k)}. A linha tracejada é a média dos meses completos (${fmt(Math.round(media))}).${D.parcial?' * '+D.parcial[0].toUpperCase()+D.parcial.slice(1)+' (mês parcial).':''}`;
   // monthly
   const dm={labels:MES(),datasets:[{type:'bar',label:'Atos',data:u.m,backgroundColor:MAIN,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:46,order:2},
-     {type:'line',label:'Média do período',data:Array(11).fill(Math.round(media)),borderColor:INK,borderWidth:2,borderDash:[6,4],pointRadius:0,pointHitRadius:0,order:1}]};
+     {type:'line',label:'Média do período',data:Array(D.meses.length).fill(Math.round(media)),borderColor:INK,borderWidth:2,borderDash:[6,4],pointRadius:0,pointHitRadius:0,order:1}]};
   upd('c-mensal',{data:dm,options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
     plugins:{legend:{display:false},tooltip:tip({label:c=>c.dataset.label+': '+fmt(c.parsed.y)})},
     scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
