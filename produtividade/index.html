@@ -71,7 +71,7 @@ td.esc{color:var(--muted)}
 <nav><div class="nav-inner">
   <a class="brand" href="../">SC <span>Piracicaba</span> · Portal Interno</a>
   <div class="nav-links">
-    <a href="#mensal">Mês a mês</a><a href="#atividades">Atividades</a><a href="#comparativo">Comparativo</a><a href="#tabela">Tabela</a><a href="../estatisticas/">Estatísticas</a><a href="../">← Voltar ao portal</a>
+    <a href="#mensal">Mês a mês</a><a href="#atividades">Atividades</a><a href="#comparativo">Comparativo</a><a href="#equipes">Equipes</a><a href="#tabela">Tabela</a><a href="../estatisticas/">Estatísticas</a><a href="../">← Voltar ao portal</a>
   </div>
 </div></nav>
 
@@ -116,6 +116,27 @@ td.esc{color:var(--muted)}
     </div>
   </section>
 
+
+  <section id="equipes">
+    <h2>Por equipe</h2>
+    <p class="lead">Atos praticados pelos servidores de cada equipe (organograma out/2026), somando todos os órgãos julgadores do grupo em que a equipe atua. Inclui gestores e estagiários; não identifica servidores. A média por servidor ajuda a comparar equipes de tamanhos diferentes.</p>
+    <div class="grid2">
+      <div class="card"><h3>Total de atos por equipe (jan a 17/dez)</h3><div class="chart-box"><canvas id="c-eq-tot" role="img" aria-label="Total de atos por equipe"></canvas></div></div>
+      <div class="card"><h3>Média de atos por servidor da equipe</h3><div class="chart-box"><canvas id="c-eq-med" role="img" aria-label="Média de atos por servidor de cada equipe"></canvas></div></div>
+    </div>
+    <div class="controls">
+      <label>Equipe
+        <select id="sel-eq"></select>
+      </label>
+    </div>
+    <div class="kpis" id="kpis-eq"></div>
+    <div class="grid2">
+      <div class="card"><h3 id="eq-mensal-t">Atos por mês</h3><div class="chart-box"><canvas id="c-eq-mensal" role="img" aria-label="Atos por mês da equipe selecionada"></canvas></div></div>
+      <div class="card"><h3>Atos por tipo de atividade</h3><div class="chart-box tall"><canvas id="c-eq-ativ" role="img" aria-label="Atos por tipo de atividade da equipe selecionada"></canvas></div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="tbl-eq"></table></div>
+  </section>
+
   <section id="tabela">
     <h2>Tabela mês a mês</h2>
     <p class="lead">Mesmos números dos gráficos. A coluna de escaninho é só informativa e não entra no total.</p>
@@ -126,6 +147,7 @@ td.esc{color:var(--muted)}
     <strong>Notas</strong>
     <ul>
       <li>* Dezembro é parcial (atos de 01 a 17/12/2026) e fica fora da média mensal e da comparação de semestres.</li>
+      <li>Na seção <strong>Por equipe</strong>, os atos de cada servidor são somados em todos os OJs do grupo (CON1+CON2, LIQ1+LIQ2, EXE1 a EXE4; DAM e DIVEX em todos os OJs de Piracicaba). Por isso os totais por equipe não coincidem com os totais por OJ.</li>
       <li>Fonte: PJe/SAO — 1º Grau — TRT15 — Produtividade Analítico Teletrabalho (SAO15-RPT2), consultado por órgão julgador e por mês.</li>
       <li>Contam os atos dos servidores, gestores e estagiários da Secretaria Conjunta (organograma out/2026) em cada OJ. Atos de magistrados não entram.</li>
       <li>O <strong>escaninho</strong> (movimentações de documentos no escaninho) não entra no total nem nos gráficos de atividade; aparece só como informação.</li>
@@ -210,6 +232,49 @@ function staticCharts(){
   h+=row('Secretaria Conjunta',unit('SC'),'tot');
   document.getElementById('tbl').innerHTML=h;
 }
+
+function eqTot(e){return e.m.reduce((a,b)=>a+b,0)}
+function eqCharts(){
+  const E=D.equipes, lab=E.map(e=>e.nome), col=E.map(e=>GCOL[e.grupo]);
+  const opt=(f)=>({maintainAspectRatio:false,indexAxis:'y',onClick:(ev,el)=>{if(el.length){document.getElementById('sel-eq').value=E[el[0].index].id;renderEq();document.getElementById('kpis-eq').scrollIntoView({behavior:'smooth'})}},
+    onHover:(ev,el)=>{ev.native.target.style.cursor=el.length?'pointer':'default'},
+    plugins:{legend:{display:false},tooltip:tip({title:c=>E[c[0].dataIndex].nome+' · '+E[c[0].dataIndex].grupo,label:f})}
+    ,scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}});
+  charts['c-eq-tot']=new Chart(document.getElementById('c-eq-tot'),{type:'bar',data:{labels:lab,datasets:[{data:E.map(eqTot),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
+    options:opt(c=>fmt(c.parsed.x)+' atos · '+E[c.dataIndex].n+' servidores')});
+  charts['c-eq-med']=new Chart(document.getElementById('c-eq-med'),{type:'bar',data:{labels:lab,datasets:[{data:E.map(e=>Math.round(eqTot(e)/e.n)),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
+    options:opt(c=>fmt(c.parsed.x)+' atos por servidor ('+E[c.dataIndex].n+' servidores)')});
+  const s=document.getElementById('sel-eq');
+  s.innerHTML=Object.keys(GCOL).map(g=>`<optgroup label="${g}">`+E.filter(e=>e.grupo===g).map(e=>`<option value="${e.id}">${e.nome}</option>`).join('')+'</optgroup>').join('');
+  s.onchange=renderEq;
+  let h='<tr><th class="l">Equipe</th><th>Servidores</th>'+MES().map(m=>`<th>${m}</th>`).join('')+'<th>Total</th><th>Por servidor</th></tr>';
+  E.forEach(e=>{h+=`<tr data-eq="${e.id}"><td class="l">${e.nome}</td><td>${e.n}</td>${e.m.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><strong>${fmt(eqTot(e))}</strong></td><td>${fmt(Math.round(eqTot(e)/e.n))}</td></tr>`});
+  document.getElementById('tbl-eq').innerHTML=h;
+  renderEq();
+}
+function renderEq(){
+  const e=D.equipes.find(x=>x.id===document.getElementById('sel-eq').value), tot=eqTot(e), nc=NC();
+  const mc=e.m.slice(0,nc), media=mc.reduce((a,b)=>a+b,0)/nc, imax=e.m.indexOf(Math.max(...mc));
+  const ci=e.c.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+  document.getElementById('kpis-eq').innerHTML=`
+   <div class="kpi"><div class="lbl">Total de atos (jan–dez*)</div><div class="val">${fmt(tot)}</div><div class="sub">${e.n} servidores na equipe</div></div>
+   <div class="kpi"><div class="lbl">Média por servidor</div><div class="val">${fmt(Math.round(tot/e.n))}</div><div class="sub">atos no período</div></div>
+   <div class="kpi"><div class="lbl">Média mensal da equipe</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">meses completos · maior: ${D.meses[imax]}/26</div></div>
+   <div class="kpi"><div class="lbl">Atividade principal</div><div class="val" style="font-size:1.25rem">${D.cats[ci[0][1]]}</div><div class="sub">${pct(ci[0][0]/tot)} dos atos · depois ${D.cats[ci[1][1]]}</div></div>`;
+  document.getElementById('eq-mensal-t').textContent='Atos por mês – '+e.nome;
+  const cor=GCOL[e.grupo];
+  upd('c-eq-mensal',{data:{labels:MES(),datasets:[{type:'bar',label:'Atos',data:e.m,backgroundColor:cor,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:40,order:2},
+     {type:'line',label:'Média dos meses completos',data:Array(D.meses.length).fill(Math.round(media)),borderColor:INK,borderWidth:2,borderDash:[6,4],pointRadius:0,pointHitRadius:0,order:1}]},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:tip({label:c=>c.dataset.label+': '+fmt(c.parsed.y)})},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
+  const ord=ci.filter(x=>x[0]>0);
+  upd('c-eq-ativ',{type:'bar',data:{labels:ord.map(x=>D.cats[x[1]]),datasets:[{data:ord.map(x=>x[0]),backgroundColor:cor,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tip({label:c=>fmt(c.parsed.x)+' atos ('+pct(c.parsed.x/tot)+')'})},
+    scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}}});
+  const E=D.equipes, i=E.indexOf(e);
+  ['c-eq-tot','c-eq-med'].forEach(id=>{const c=charts[id];c.data.datasets[0].backgroundColor=E.map((x,j)=>GCOL[x.grupo]+(j===i?'':'55'));c.update('none')});
+  document.querySelectorAll('#tbl-eq tr[data-eq]').forEach(tr=>tr.classList.toggle('sel',tr.dataset.eq===e.id));
+}
 fetch('dados.json').then(r=>r.json()).then(j=>{
   D=j;
   document.getElementById('pill-periodo').textContent='Período: '+D.periodo;
@@ -220,7 +285,7 @@ fetch('dados.json').then(r=>r.json()).then(j=>{
   s.innerHTML=o;
   const h=decodeURIComponent(location.hash.slice(1));if(h&&[...s.options].some(x=>x.value===h))s.value=h;
   s.onchange=render;
-  staticCharts();render();
+  staticCharts();render();if(D.equipes)eqCharts();
 });
 </script>
 </body>
