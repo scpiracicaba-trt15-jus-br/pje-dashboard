@@ -119,20 +119,15 @@ td.esc{color:var(--muted)}
 
   <section id="equipes">
     <h2>Por equipe</h2>
-    <p class="lead">Atos praticados pelos servidores de cada equipe — CON1 (Equipes 01, 02 e 03 juntas), CON2, LIQ1, LIQ2, EXE1 a EXE4, DAM e DIVEX — conforme o organograma out/2026, somando todos os órgãos julgadores do grupo em que a equipe atua. Inclui gestores e estagiários; não identifica servidores. A média por servidor ajuda a comparar equipes de tamanhos diferentes.</p>
+    <p class="lead" id="eq-lead">Atos praticados pelos servidores de cada equipe — CON1 (Equipes 01, 02 e 03 juntas), CON2, LIQ1, LIQ2, EXE1 a EXE4, DAM e DIVEX — conforme o organograma out/2026, somando todos os órgãos julgadores do grupo em que a equipe atua. Inclui gestores e estagiários; não identifica servidores. A média por servidor ajuda a comparar equipes de tamanhos diferentes.</p>
     <div class="grid2">
       <div class="card"><h3>Total de atos por equipe (jan a 17/dez)</h3><div class="chart-box"><canvas id="c-eq-tot" role="img" aria-label="Total de atos por equipe"></canvas></div></div>
       <div class="card"><h3>Média de atos por servidor da equipe</h3><div class="chart-box"><canvas id="c-eq-med" role="img" aria-label="Média de atos por servidor de cada equipe"></canvas></div></div>
     </div>
-    <div class="controls">
-      <label>Equipe
-        <select id="sel-eq"></select>
-      </label>
-    </div>
     <div class="kpis" id="kpis-eq"></div>
     <div class="grid2">
-      <div class="card"><h3 id="eq-mensal-t">Atos por mês</h3><div class="chart-box"><canvas id="c-eq-mensal" role="img" aria-label="Atos por mês da equipe selecionada"></canvas></div></div>
-      <div class="card"><h3>Atos por tipo de atividade</h3><div class="chart-box tall"><canvas id="c-eq-ativ" role="img" aria-label="Atos por tipo de atividade da equipe selecionada"></canvas></div></div>
+      <div class="card"><h3 id="eq-mensal-t">Atos por mês por equipe</h3><div class="chart-box"><canvas id="c-eq-mensal" role="img" aria-label="Atos por mês da equipe selecionada"></canvas></div></div>
+      <div class="card"><h3 id="eq-ativ-t">Atos por tipo de atividade</h3><div class="chart-box tall"><canvas id="c-eq-ativ" role="img" aria-label="Atos por tipo de atividade da equipe selecionada"></canvas></div></div>
     </div>
     <div class="tbl-wrap" style="margin-top:16px"><table id="tbl-eq"></table></div>
   </section>
@@ -208,6 +203,7 @@ function render(){
   if(oj){oj.data.datasets[0].backgroundColor=Object.keys(D.ojs).map(o=>GCOL[grpOf(o)]+(k==='SC'||sel.has(o)?'':'55'));oj.update('none')}
   document.querySelectorAll('#tbl tr[data-oj]').forEach(tr=>tr.classList.toggle('sel',k!=='SC'&&sel.has(tr.dataset.oj)));
   history.replaceState(null,'','#'+encodeURIComponent(k));
+  if(D.equipes)renderEq();
 }
 function upd(id,cfg){
   if(charts[id]){const c=charts[id];c.data=cfg.data;c.options=cfg.options;c.update();return}
@@ -234,46 +230,40 @@ function staticCharts(){
 }
 
 function eqTot(e){return e.m.reduce((a,b)=>a+b,0)}
-function eqCharts(){
-  const E=D.equipes, lab=E.map(e=>e.nome), col=E.map(e=>GCOL[e.grupo]);
-  const opt=(f)=>({maintainAspectRatio:false,indexAxis:'y',onClick:(ev,el)=>{if(el.length){document.getElementById('sel-eq').value=E[el[0].index].id;renderEq();document.getElementById('kpis-eq').scrollIntoView({behavior:'smooth'})}},
-    onHover:(ev,el)=>{ev.native.target.style.cursor=el.length?'pointer':'default'},
-    plugins:{legend:{display:false},tooltip:tip({title:c=>E[c[0].dataIndex].nome+' · '+E[c[0].dataIndex].grupo,label:f})}
-    ,scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}});
-  charts['c-eq-tot']=new Chart(document.getElementById('c-eq-tot'),{type:'bar',data:{labels:lab,datasets:[{data:E.map(eqTot),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
-    options:opt(c=>fmt(c.parsed.x)+' atos · '+E[c.dataIndex].n+' servidores')});
-  charts['c-eq-med']=new Chart(document.getElementById('c-eq-med'),{type:'bar',data:{labels:lab,datasets:[{data:E.map(e=>Math.round(eqTot(e)/e.n)),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
-    options:opt(c=>fmt(c.parsed.x)+' atos por servidor ('+E[c.dataIndex].n+' servidores)')});
-  const s=document.getElementById('sel-eq');
-  s.innerHTML=Object.keys(GCOL).map(g=>`<optgroup label="${g}">`+E.filter(e=>e.grupo===g).map(e=>`<option value="${e.id}">${e.nome}</option>`).join('')+'</optgroup>').join('');
-  s.onchange=renderEq;
-  let h='<tr><th class="l">Equipe</th><th>Servidores</th>'+MES().map(m=>`<th>${m}</th>`).join('')+'<th>Total</th><th>Por servidor</th></tr>';
-  E.forEach(e=>{h+=`<tr data-eq="${e.id}"><td class="l">${e.nome}</td><td>${e.n}</td>${e.m.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><strong>${fmt(eqTot(e))}</strong></td><td>${fmt(Math.round(eqTot(e)/e.n))}</td></tr>`});
-  document.getElementById('tbl-eq').innerHTML=h;
-  renderEq();
-}
+const ECOL=['#257de0','#7aa7ec','#f47230','#f7a26f','#00b894','#4fd1b0','#0a7d63','#8fe3cc','#f2a600','#c98b00'];
+function eqScope(){const k=document.getElementById('sel').value;
+  if(k==='SC')return D.equipes;
+  const ojs=D.grupos[k]||[k]; return D.equipes.filter(e=>ojs.includes(e.id));}
+function eqCharts(){renderEq();}
 function renderEq(){
-  const e=D.equipes.find(x=>x.id===document.getElementById('sel-eq').value), tot=eqTot(e), nc=NC();
-  const mc=e.m.slice(0,nc), media=mc.reduce((a,b)=>a+b,0)/nc, imax=e.m.indexOf(Math.max(...mc));
-  const ci=e.c.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+  const k=document.getElementById('sel').value, E=eqScope(), nc=NC();
+  const sec=document.getElementById('equipes'); if(!E.length){sec.style.display='none';return} sec.style.display='';
+  const lab=E.map(e=>e.nome), col=E.map(e=>ECOL[D.equipes.indexOf(e)%ECOL.length]);
+  const tot=E.reduce((a,e)=>a+eqTot(e),0), n=E.reduce((a,e)=>a+e.n,0);
+  const m=E.reduce((a,e)=>sumArr(a,e.m),Array(D.meses.length).fill(0)), c=E.reduce((a,e)=>sumArr(a,e.c),Array(15).fill(0));
+  const media=m.slice(0,nc).reduce((a,b)=>a+b,0)/nc, ci=c.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+  const esc=k==='SC'?'todas as equipes':(E.length>1?'equipes do grupo '+k:'equipe '+E[0].nome);
   document.getElementById('kpis-eq').innerHTML=`
-   <div class="kpi"><div class="lbl">Total de atos (jan–dez*)</div><div class="val">${fmt(tot)}</div><div class="sub">${e.n} servidores na equipe</div></div>
-   <div class="kpi"><div class="lbl">Média por servidor</div><div class="val">${fmt(Math.round(tot/e.n))}</div><div class="sub">atos no período</div></div>
-   <div class="kpi"><div class="lbl">Média mensal da equipe</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">meses completos · maior: ${D.meses[imax]}/26</div></div>
+   <div class="kpi"><div class="lbl">Total de atos (jan–dez*)</div><div class="val">${fmt(tot)}</div><div class="sub">${E.length>1?E.length+' equipes · ':''}${n} servidores</div></div>
+   <div class="kpi"><div class="lbl">Média por servidor</div><div class="val">${fmt(Math.round(tot/n))}</div><div class="sub">atos no período</div></div>
+   <div class="kpi"><div class="lbl">Média mensal</div><div class="val">${fmt(Math.round(media))}</div><div class="sub">meses completos</div></div>
    <div class="kpi"><div class="lbl">Atividade principal</div><div class="val" style="font-size:1.25rem">${D.cats[ci[0][1]]}</div><div class="sub">${pct(ci[0][0]/tot)} dos atos · depois ${D.cats[ci[1][1]]}</div></div>`;
-  document.getElementById('eq-mensal-t').textContent='Atos por mês – '+e.nome;
-  const cor=GCOL[e.grupo];
-  upd('c-eq-mensal',{data:{labels:MES(),datasets:[{type:'bar',label:'Atos',data:e.m,backgroundColor:cor,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:40,order:2},
-     {type:'line',label:'Média dos meses completos',data:Array(D.meses.length).fill(Math.round(media)),borderColor:INK,borderWidth:2,borderDash:[6,4],pointRadius:0,pointHitRadius:0,order:1}]},
-    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:tip({label:c=>c.dataset.label+': '+fmt(c.parsed.y)})},
+  const hb=(f)=>({indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tip({label:f})},scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}});
+  upd('c-eq-tot',{type:'bar',data:{labels:lab,datasets:[{data:E.map(eqTot),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:24}]},options:hb(x=>fmt(x.parsed.x)+' atos · '+E[x.dataIndex].n+' servidores')});
+  upd('c-eq-med',{type:'bar',data:{labels:lab,datasets:[{data:E.map(e=>Math.round(eqTot(e)/e.n)),backgroundColor:col,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:24}]},options:hb(x=>fmt(x.parsed.x)+' atos por servidor ('+E[x.dataIndex].n+' servidores)')});
+  document.getElementById('eq-mensal-t').textContent='Atos por mês – '+esc;
+  upd('c-eq-mensal',{type:'line',data:{labels:MES(),datasets:E.map((e,i)=>({label:e.nome,data:e.m,borderColor:col[i],backgroundColor:col[i],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBorderColor:'#fff',pointBorderWidth:2,tension:.2}))},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:E.length>1,position:'bottom',labels:{boxWidth:12}},tooltip:Object.assign(tip({label:x=>x.dataset.label+': '+fmt(x.parsed.y)}),{displayColors:true,boxPadding:4})},
     scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}}}}});
+  document.getElementById('eq-ativ-t').textContent='Atos por tipo de atividade – '+esc;
   const ord=ci.filter(x=>x[0]>0);
-  upd('c-eq-ativ',{type:'bar',data:{labels:ord.map(x=>D.cats[x[1]]),datasets:[{data:ord.map(x=>x[0]),backgroundColor:cor,borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},
-    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:tip({label:c=>fmt(c.parsed.x)+' atos ('+pct(c.parsed.x/tot)+')'})},
-    scales:{x:{beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false},ticks:{color:INK}}}}});
-  const E=D.equipes, i=E.indexOf(e);
-  ['c-eq-tot','c-eq-med'].forEach(id=>{const c=charts[id];c.data.datasets[0].backgroundColor=E.map((x,j)=>GCOL[x.grupo]+(j===i?'':'55'));c.update('none')});
-  document.querySelectorAll('#tbl-eq tr[data-eq]').forEach(tr=>tr.classList.toggle('sel',tr.dataset.eq===e.id));
+  upd('c-eq-ativ',{type:'bar',data:{labels:ord.map(x=>D.cats[x[1]]),datasets:E.map((e,i)=>({label:e.nome,data:ord.map(x=>e.c[x[1]]),backgroundColor:col[i],maxBarThickness:22}))},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:E.length>1,position:'bottom',labels:{boxWidth:12}},tooltip:Object.assign(tip({label:x=>x.dataset.label+': '+fmt(x.parsed.x)}),{displayColors:true,boxPadding:4})},
+    scales:{x:{stacked:true,beginAtZero:true,grid:{color:GRID},ticks:{callback:v=>fmt(v)}},y:{stacked:true,grid:{display:false},ticks:{color:INK}}}}});
+  let h='<tr><th class="l">Equipe</th><th>Servidores</th>'+MES().map(x=>`<th>${x}</th>`).join('')+'<th>Total</th><th>Por servidor</th></tr>';
+  E.forEach(e=>{h+=`<tr><td class="l">${e.nome}</td><td>${e.n}</td>${e.m.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><strong>${fmt(eqTot(e))}</strong></td><td>${fmt(Math.round(eqTot(e)/e.n))}</td></tr>`});
+  if(E.length>1)h+=`<tr class="tot"><td class="l">Total</td><td>${n}</td>${m.map(x=>`<td>${fmt(x)}</td>`).join('')}<td>${fmt(tot)}</td><td>${fmt(Math.round(tot/n))}</td></tr>`;
+  document.getElementById('tbl-eq').innerHTML=h;
 }
 fetch('dados.json').then(r=>r.json()).then(j=>{
   D=j;
@@ -285,7 +275,7 @@ fetch('dados.json').then(r=>r.json()).then(j=>{
   s.innerHTML=o;
   const h=decodeURIComponent(location.hash.slice(1));if(h&&[...s.options].some(x=>x.value===h))s.value=h;
   s.onchange=render;
-  staticCharts();render();if(D.equipes)eqCharts();
+  staticCharts();render();
 });
 </script>
 </body>
