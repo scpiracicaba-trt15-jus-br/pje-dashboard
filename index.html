@@ -1249,10 +1249,11 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
 .ac-table td.proc { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; text-align:left; }
 .an-card .ic-num { font-size: 30px; }
 .an-un { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--border); }
-.an-un li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 19px; line-height: 1.3; color: var(--text-muted); }
+.an-un li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 17.5px; line-height: 1.3; color: var(--text-muted); white-space: nowrap; }
 .an-un b { color: var(--navy); font-weight: 700; }
 .an-un span { white-space: nowrap; }
 .an-un + .ic-sub { border-top: none; }
+.an-un + .ac-delta { margin-top: 10px; }
 /* canais de atendimento no organograma */
 .org-canais { margin-top: 28px; }
 .org-canais .oc-list { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -5038,7 +5039,7 @@ function navGo(id) { showSection(id); toggleSide(false); return false; }
       const v = last ? soma(last.valores, f.u) : BASE.fases[f.k];
       const pv = prev ? soma(prev.valores, f.u) : null;
       tot += v||0; if (pv==null) okp=false; else totp += pv;
-      html += '<div class="info-card" style="border-top:3px solid '+f.c+'"><div class="ic-num" style="color:'+f.c+'">'+fmt(v)+'</div><div class="ic-label">Acervo '+(f.k==='DAM'||f.k==='DIVEX'?f.k:(f.k==='Conhecimento'?'do ':'da ')+f.k)+'</div>'+(last&&f.u.length>1?'<div class="ic-sub">'+f.u.join(' + ')+'</div>':'')+delta(v,pv)+'</div>';
+      html += '<div class="info-card" style="border-top:3px solid '+f.c+'"><div class="ic-num" style="color:'+f.c+'">'+fmt(v)+'</div><div class="ic-label">Acervo '+(f.k==='DAM'||f.k==='DIVEX'?f.k:(f.k==='Conhecimento'?'do ':'da ')+f.k)+'</div>'+(last&&f.u.length>1?'<ul class="an-un">'+f.u.map(u=>'<li><b>'+u+':</b> <span>'+fmt(last.valores[u])+(last.valores[u]===1?' processo':' processos')+'</span></li>').join('')+'</ul>':'')+delta(v,pv)+'</div>';
     });
     html += '<div class="info-card" style="border-top:3px solid var(--gold)"><div class="ic-num" style="color:var(--navy)">'+fmt(tot)+'</div><div class="ic-label">Acervo Total</div>'+delta(tot, okp?totp:null)+'</div>';
     el.innerHTML = html;
