@@ -1248,6 +1248,11 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
 .an-old { color:#b4462e; font-weight:600; }
 .ac-table td.proc { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; text-align:left; }
 .an-card .ic-num { font-size: 30px; }
+.an-un { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.an-un li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 19px; line-height: 1.3; color: var(--text-muted); }
+.an-un b { color: var(--navy); font-weight: 700; }
+.an-un span { white-space: nowrap; }
+.an-un + .ic-sub { border-top: none; }
 /* canais de atendimento no organograma */
 .org-canais { margin-top: 28px; }
 .org-canais .oc-list { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -5099,7 +5104,7 @@ function navGo(id) { showSection(id); toggleSide(false); return false; }
       const v = somaA(last, f.u), pv = prev ? somaA(prev, f.u) : null; tot += v||0; if (pv==null) okp=false; else totp += pv;
       const m = maisAnt(f.u);
       html += '<div class="info-card" style="border-top:3px solid '+f.c+'"><div class="ic-num" style="color:'+f.c+'">'+fmt(v)+'</div><div class="ic-label">Análise '+(f.k==='DAM'||f.k==='DIVEX'?f.k:(f.k==='Conhecimento'?'do ':'da ')+f.k)+'</div>'
-        +(f.u.length>1?'<div class="ic-sub">'+f.u.map(u=>u+' '+fmt(last.analise[u])).join(' · ')+'</div>':'')
+        +(f.u.length>1?'<ul class="an-un">'+f.u.map(u=>'<li><b>'+u+':</b> <span>'+fmt(last.analise[u])+(last.analise[u]===1?' processo':' processos')+'</span></li>').join('')+'</ul>':'')
         +(m?'<div class="ic-sub">mais antigo: '+fdata(m.desde)+' · '+fmt(dias(m.desde))+' dias'+(f.u.length>1?' ('+m.u+')':'')+'</div>':'')+delta(v,pv)+'</div>';
     });
     const m = maisAnt(UNIDS);
