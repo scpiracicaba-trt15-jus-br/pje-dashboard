@@ -524,6 +524,36 @@
    "situacao_funcional": "EFETIVO",
    "cargo": "TÉCNICO JUDICIÁRIO",
    "cidade": "PIRACICABA"
+  },
+  {
+   "matricula": "108103",
+   "nome": "CALEFE ALEXANDRE DE OLIVEIRA",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - AMERICANA",
+   "modalidade": null,
+   "tipo": "Especial",
+   "proad": "24351/2026",
+   "inicio": null,
+   "fim": null,
+   "tipo_horario": "CONDIÇÃO ESPECIAL - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "AMERICANA",
+   "origem": "Lançado pela direção em 23/12/2026"
+  },
+  {
+   "matricula": "103179",
+   "nome": "CAROLINA MONTEIRO DA SILVEIRA",
+   "lotacao": "ÁREA DE APOIO DE PIRACICABA - AMERICANA",
+   "modalidade": null,
+   "tipo": "Especial",
+   "proad": "23913/2026",
+   "inicio": null,
+   "fim": null,
+   "tipo_horario": "CONDIÇÃO ESPECIAL - TELETRABALHO",
+   "situacao_funcional": "EFETIVO",
+   "cargo": "TÉCNICO JUDICIÁRIO",
+   "cidade": "AMERICANA",
+   "origem": "Lançado pela direção em 23/12/2026"
   }
  ]
 }

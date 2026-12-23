@@ -181,6 +181,8 @@ def main():
         p['tele_rel'] = {'fonte': 'relação', 'requerimento': None, 'proad': r.get('proad'), 'modalidade': mod, 'meses': None,
                          'situacao': sit, 'inicio': r['inicio'], 'ate_previsto': r['fim'], 'obs': obs or None,
                          'tipo_horario': r['tipo_horario'], 'data_relacao': rel['data_referencia']}
+        if r.get('origem'):          # lançamento avulso, fora da relação oficial
+            p['tele_rel']['origem'] = r['origem']
 
     def dias(a, b):
         return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days + 1
