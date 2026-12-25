@@ -1245,6 +1245,10 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
 .ac-table th { color: var(--text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
 .ac-table tr.fase td { font-weight: 700; background: rgba(10,22,40,0.03); }
 @media (max-width: 760px) { .ac-chart { height: 240px; } }
+.ac-glob { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.ac-glob b { font-size: 30px; line-height: 1.1; color: var(--navy); }
+.ac-glob .ac-delta { margin-top: 0; }
+.ac-nota { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
 .an-old { color:#b4462e; font-weight:600; }
 .ac-table td.proc { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; text-align:left; }
 .an-card .ic-num { font-size: 30px; }
@@ -1355,6 +1359,12 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
   </div>
 
   <div class="passivo-grid">
+    <div class="passivo-card ac-wide">
+      <h4>Acervo global · soma das 10 unidades</h4>
+      <div class="ac-glob" id="ac-glob"></div>
+      <div class="ac-chart"><canvas id="ac-ch-global" role="img" aria-label="Evolução do acervo global da SC Piracicaba"></canvas></div>
+      <div class="ac-nota">O eixo vertical não começa em zero, para deixar visível a variação entre as coletas.</div>
+    </div>
     <div class="passivo-card ac-wide">
       <h4>Evolução por unidade</h4>
       <div class="ac-unit-pick" id="ac-unit-pick"></div>
@@ -5094,9 +5104,24 @@ function navGo(id) { showSection(id); toggleSide(false); return false; }
   const baseOpts = (extra) => Object.assign({responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
     plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:12}}}, tooltip:{callbacks:{label:c => c.dataset.label+': '+fmt(c.parsed.y ?? c.parsed.x)}}},
     scales:{y:{ticks:{callback:v=>fmt(v)}}}}, extra||{});
+  // Acervo global: só entram coletas com as 10 unidades (uma coleta parcial faria o total cair sem motivo).
+  // O eixo X é proporcional ao tempo, porque há intervalos sem coleta.
+  function graficoGlobal(){
+    const G = janela().filter(x => UNIDS.every(u => x.valores && x.valores[u] != null)).map(x => ({x:Date.parse(x.data+'T12:00:00Z'), y:soma(x.valores, UNIDS), d:x.data}));
+    const info = document.getElementById('ac-glob');
+    if (!G.length) { if (charts['ac-ch-global']) { charts['ac-ch-global'].destroy(); delete charts['ac-ch-global']; } if (info) info.textContent = 'Sem coletas completas no período.'; return; }
+    const a = G[0], z = G[G.length-1], d = z.y - a.y, dia = 864e5;
+    if (info) info.innerHTML = '<b>'+fmt(z.y)+'</b>'+(G.length>1?'<span class="ac-delta '+(d>0?'up':d<0?'down':'eq')+'">'+(d>0?'▲ +':d<0?'▼ ':'= ')+fmt(d)+' ('+(d>0?'+':'')+(d/a.y*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%) entre '+fdata(a.d)+' e '+fdata(z.d)+'</span>':'');
+    const passo = Math.max(1, Math.ceil((z.x-a.x)/dia/(window.innerWidth<760?4:8)))*dia;
+    const dm = t => fdata(new Date(t).toISOString().slice(0,10));
+    mk('ac-ch-global', {type:'line', data:{datasets:[{label:'Acervo global', data:G, borderColor:'#0a1628', backgroundColor:'#0a1628', fill:false, clip:false, borderWidth:2.5, tension:0, pointRadius:G.length>40?0:4, pointHoverRadius:6}]},
+      options:baseOpts({plugins:{legend:{display:false}, tooltip:{callbacks:{title:i => dm(i[0].parsed.x), label:c => 'Acervo global: '+fmt(c.parsed.y), afterLabel:c => { const p = G[c.dataIndex-1]; if (!p) return ''; const v = c.parsed.y-p.y; return (v>0?'+':'')+fmt(v)+' desde '+fdata(p.d); }}}},
+        scales:{x:{type:'linear', min:a.x, max:G.length>1?z.x:a.x+dia, afterBuildTicks:ax => { const t = []; for (let v = z.x; v >= a.x; v -= passo) t.unshift({value:v}); ax.ticks = t; }, ticks:{autoSkip:false, maxRotation:0, callback:v => dm(v).slice(0,5)}, grid:{display:false}}, y:{grace:'10%', ticks:{precision:0, callback:v=>fmt(v)}}}})});
+  }
   function graficos(){
     if (!window.Chart) return;
     graficosAnalise();
+    graficoGlobal();
     const W = janela();
     if (!W.length) { ['ac-ch-fases','ac-ch-linha'].forEach(id => { if (charts[id]) charts[id].destroy(); });
       mk('ac-ch-unid', {type:'bar', data:{labels:FASES.map(f=>f.k), datasets:[{label:'Apuração '+fdata(BASE.data), data:FASES.map(f=>BASE.fases[f.k]), backgroundColor:FASES.map(f=>f.c)}]}, options:baseOpts({plugins:{legend:{display:false}}})});
