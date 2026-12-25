@@ -1057,7 +1057,7 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
   .hero-stats { flex-wrap: wrap; }
   .org-row.cols-5 { grid-template-columns: 1fr 1fr; }
   .org-row.cols-4 { grid-template-columns: 1fr 1fr; }
-  .passivo-grid { grid-template-columns: 1fr; }
+  .passivo-grid { grid-template-columns: minmax(0, 1fr); }
   .team-grid { grid-template-columns: 1fr; }
 }
 
@@ -1231,7 +1231,7 @@ body { padding-top: var(--nav-h); padding-left: var(--side-w); }
 .cz-ext b{display:inline;font-size:12px;color:#9b2c1f}
 
 /* ===== Visão Geral: acervo dinâmico ===== */
-.ac-wide { grid-column: 1 / -1; }
+.ac-wide { grid-column: 1 / -1; } #section-home .passivo-card { min-width: 0; } /* tabela larga rola dentro do cartão, sem esticar a página */
 .ac-chart { position: relative; height: 300px; }
 .ac-range { display: flex; gap: 6px; }
 .ac-range button, .ac-unit-pick button { border: 1px solid var(--border); background: #fff; color: var(--text-muted); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
