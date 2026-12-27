@@ -12,6 +12,7 @@ enviados no e-mail **"Estatística do 1º Grau – <Mês> de <Ano>"**
 | `base/serie.json` | Série mensal por vara (chave `AAAA-MM`): recebidos, solucionados, pendentes, extinções na liquidação e na execução forçada |
 | `base/recebidos_anuais.json` | Recebidos de 2023, 2024 e 2025 por vara (exportação do e-Gestão) |
 | `base/conferencia_AAAA-MM.json` | Totais do relatório usados na conferência de cada mês |
+| `base/parcial.json` | Só existe quando o último mês de `serie.json` é parcial (`mes`, `dia` até onde vão os dados). Enquanto existir, painel e Word mostram "até o dia N" |
 | `scmap.py` | Composição das 10 Secretarias Conjuntas (cidade → SC) |
 | `extrair_mes.py` | Lê os dois PDFs de um mês, confere com a linha "Total" e grava em `base/serie.json` |
 | `gerar.py` | Gera `../dados.json`, gráficos e textos (em `build/`) |
@@ -38,3 +39,9 @@ os anexos *Juizes_\** não são usados.
 - o PDF vier escaneado (sem texto) — nesse caso é preciso transcrever o mês manualmente.
 
 Nesses casos o painel não é atualizado e o responsável deve ser avisado.
+
+## Mês parcial
+
+Dezembro/2026 entrou com dados até o dia 26, extraídos da remessa diária do e-SinCor (`base/parcial.json`).
+**Ter o mês em `serie.json` não significa que ele está fechado**: quando chegar o e-mail do mês, rode
+`extrair_mes.py 2026-12 ...` normalmente. Ele substitui os números e apaga `parcial.json`.

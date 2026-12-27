@@ -38,6 +38,17 @@ nome_ult = MESES_LONGOS[ult - 1]
 periodo = f'janeiro a {nome_ult} de {ano}' if NM > 1 else f'{nome_ult} de {ano}'
 ab_per = f"jan–{MESES[ult - 1].lower()}"
 data_corte = f'{ULT_DIA[ult - 1] + (1 if ult == 2 and int(ano) % 4 == 0 else 0):02d}/{ult:02d}'
+# mês em curso (base/parcial.json): entra com os dados até o dia informado
+_fp = os.path.join(AQUI, 'base', 'parcial.json')
+PARC = json.load(open(_fp)) if os.path.exists(_fp) else None
+if PARC and PARC['mes'] != MS[-1]:
+    PARC = None
+if PARC:
+    dia = PARC['dia']
+    periodo = f'janeiro a {nome_ult} de {ano} ({nome_ult} até o dia {dia})'
+    nome_ult = f'{nome_ult} (até o dia {dia})'
+    data_corte = f'{dia:02d}/{ult:02d}'
+    mlab[-1] = f'{mlab[-1]} (até {dia})'
 varas = list(serie[MS[-1]])
 scs = list(SC)
 
@@ -221,7 +232,9 @@ for m in MS:
     if os.path.exists(fn):
         c = json.load(open(fn))
         conf.append(f"{MESES_LONGOS[int(m[5:]) - 1].capitalize()}: pendentes ({f(c['pend'])}), liquidação ({f(c['liq'])}) e execução forçada ({f(c['exf'])}) conferem com {'os totais por Secretaria Conjunta do e-SinCor' if c.get('fonte') == 'e-SinCor' else 'a linha "Total" do relatório'}.")
-textos = {'ano': ano, 'meses': mlab, 'periodo': periodo, 'ab': ab_per, 'corte': data_corte, 'NM': NM,
+if PARC:
+    conf.append(f"{MESES_LONGOS[ult - 1].capitalize()}: dados parciais, até {data_corte}/{ano}, extraídos da remessa diária do e-SinCor em {PARC['extraido_em']}. O mês ainda não fechou e não passou pela conferência com a linha \"Total\"; os números serão substituídos pelos da remessa mensal.")
+textos = {'parcial': PARC, 'ano': ano, 'meses': mlab, 'periodo': periodo, 'ab': ab_per, 'corte': data_corte, 'NM': NM,
           'cap': CAP, 'resumo_sc': resumo_sc(), 'resumo_vt': resumo_vt(), 'anual1': t1, 'anual2': t2,
           'anos': A3, 'conferencias': conf, 'gerado': datetime.date.today().strftime('%d/%m/%Y')}
 json.dump(rep, open(os.path.join(BUILD, 'report2.json'), 'w'), ensure_ascii=False)
@@ -278,6 +291,7 @@ dados = {
     'varas': [{'id': v, 'nome': vname(v), 'cidade': city(v), 'sc': c2sc[city(v)]} for v in varas],
     'serie': {k: {v: [serie[m][v][k] for m in MS] for v in varas} for k in K},
     'anuais': {'anos': A3, 'valores': {v: [anuais.get(v, {}).get(a, 0) for a in A3] for v in varas}},
+    'parcial': PARC,
     'textos': {'cap': CAP},
 }
 json.dump(dados, open(os.path.join(AQUI, '..', 'dados.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

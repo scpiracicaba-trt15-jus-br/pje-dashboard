@@ -126,6 +126,9 @@ def main():
     json.dump(serie, open(SERIE, 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'mes': mes, 'periodo': periodo, 'pend': total_pend, **tot_exe},
               open(os.path.join(AQUI, 'base', f'conferencia_{mes}.json'), 'w'), ensure_ascii=False)
+    parcial = os.path.join(AQUI, 'base', 'parcial.json')
+    if os.path.exists(parcial) and json.load(open(parcial))['mes'] == mes:
+        os.remove(parcial)  # o mês fechado substitui a prévia
     print(f'OK: {mes} gravado ({len(serie[mes])} varas).')
 
 

@@ -85,7 +85,7 @@ td.r1{color:var(--navy);font-weight:700}
 
 <header class="hero"><div class="wrap">
   <h1>Estatísticas do 1º Grau — Secretarias Conjuntas e Varas do TRT-15</h1>
-  <p>Fases de conhecimento e execução, mês a mês e no acumulado. Fonte: e-Gestão (e-mail "Estatística do 1º Grau"; novembro/2026 extraído do e-SinCor).</p>
+  <p>Fases de conhecimento e execução, mês a mês e no acumulado. Fonte: e-Gestão (e-mail "Estatística do 1º Grau"; novembro e dezembro/2026 extraídos do e-SinCor).</p>
   <div class="meta">
     <span class="pill" id="pill-periodo">—</span>
     <span class="pill" id="pill-atual">—</span>
@@ -95,6 +95,7 @@ td.r1{color:var(--navy);font-weight:700}
 </div></header>
 
 <main class="wrap">
+  <div class="caption" id="aviso-parcial" style="display:none;margin-top:18px"></div>
   <div class="controls">
     <label>Secretaria Conjunta em destaque
       <select id="sel-foco"></select>
@@ -137,7 +138,7 @@ td.r1{color:var(--navy);font-weight:700}
     <strong>Sobre os dados</strong>
     <ul>
       <li>Os relatórios são enviados pela Coordenadoria de Estatística "para ciência antes da publicação" e podem receber ressalvas na versão publicada.</li>
-      <li>Cada mês só é incluído se a soma das varas bater com a linha "Total" do relatório (pendentes de baixa, extinções na liquidação — item 90493 — e na execução forçada — item 90093).</li>
+      <li>Cada mês só é incluído se a soma das varas bater com a linha "Total" do relatório (pendentes de baixa, extinções na liquidação — item 90493 — e na execução forçada — item 90093). Exceção: o mês em curso, quando publicado como parcial, vem da remessa diária do e-SinCor e só é conferido no fechamento.</li>
       <li>Pendentes de baixa são estoque: o "acumulado" é a posição no último mês, e a variação é a diferença desde janeiro (vermelho = acervo cresceu).</li>
       <li>Recebidos e solucionados somam os totais de cada vara (incluem redistribuições). Empates recebem a mesma posição. Rancharia, zerada, foi excluída.</li>
     </ul>
@@ -151,6 +152,7 @@ const IND = {
   exf:{t:'Extinções na execução forçada',c:'Execução'}
 };
 const MES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MES_L = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const fmt = n => Math.round(n).toLocaleString('pt-BR');
 const sgn = n => (n>=0?'+':'−') + fmt(Math.abs(n));
 const pct = n => n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
@@ -168,7 +170,7 @@ function scSerie(k){ // {sc: [mensal]}
 }
 const acc = (k,arr) => k==='pend' ? arr[arr.length-1] : arr.reduce((a,b)=>a+b,0);
 const nVaras = s => D.varas.filter(v=>v.sc===s).length;
-const mesLabels = () => D.meses.map(m=>MES[+m.slice(5)-1]);
+const mesLabels = () => D.meses.map((m,i)=>MES[+m.slice(5)-1]+(D.parcial&&i===D.meses.length-1?` (até ${D.parcial.dia})`:''));
 const ultLabel = () => mesLabels().slice(-1)[0].toLowerCase();
 
 function kpis(){
@@ -255,10 +257,12 @@ function sectionAnual(){
   D.varas.forEach(v=>{ D.anuais.valores[v.id].forEach((x,i)=>sc[v.sc].y[i]+=x); sc[v.sc].cur += D.serie.rec[v.id].reduce((a,b)=>a+b,0); });
   const ord = [...D.scs].sort((a,b)=>sc[b].y[2]-sc[a].y[2]);
   const T = {y:anos.map((_,i)=>D.scs.reduce((a,s)=>a+sc[s].y[i],0)), cur:D.scs.reduce((a,s)=>a+sc[s].cur,0)};
-  document.getElementById('an-lead').textContent = `Total de processos recebidos em ${anos.join(', ')} e em ${D.ano} (${D.periodo}). Como ${D.ano} ainda não tem 12 meses, a comparação é pela média mensal (total ÷ 12 nos anos completos; ÷ ${nm} em ${D.ano}).`;
+  document.getElementById('an-lead').textContent = D.parcial
+    ? `Total de processos recebidos em ${anos.join(', ')} e em ${D.ano}, com dezembro só até o dia ${D.parcial.dia}. A comparação é pela média mensal (total ÷ 12); a de ${D.ano} ainda pode subir.`
+    : `Total de processos recebidos em ${anos.join(', ')} e em ${D.ano} (${D.periodo}). Como ${D.ano} ainda não tem 12 meses, a comparação é pela média mensal (total ÷ 12 nos anos completos; ÷ ${nm} em ${D.ano}).`;
   const row = (nome, o, cls) => { const [a,b,c] = o.y; const mc = o.cur/nm, m25 = c/12;
     return `<tr class="${cls}"><td class="l">${nome}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${fmt(c)}</td><td>${sgn(c-b)}</td><td>${sgn(c-a)}</td><td>${pct((c-a)/a*100)}</td><td>${fmt(o.cur)}</td><td>${fmt(m25)}</td><td>${fmt(mc)}</td><td>${pct((mc/m25-1)*100)}</td></tr>`; };
-  let h = `<thead><tr><th class="l">Secretaria Conjunta</th>${anos.map(a=>`<th>${a}</th>`).join('')}<th>Var. ${anos[1].slice(2)}→${anos[2].slice(2)}</th><th>Var. ${anos[0].slice(2)}→${anos[2].slice(2)}</th><th>% ${anos[0].slice(2)}→${anos[2].slice(2)}</th><th>${D.ano} (${nm} meses)</th><th>Média/mês ${anos[2]}</th><th>Média/mês ${D.ano}</th><th>% média mensal</th></tr></thead><tbody>`;
+  let h = `<thead><tr><th class="l">Secretaria Conjunta</th>${anos.map(a=>`<th>${a}</th>`).join('')}<th>Var. ${anos[1].slice(2)}→${anos[2].slice(2)}</th><th>Var. ${anos[0].slice(2)}→${anos[2].slice(2)}</th><th>% ${anos[0].slice(2)}→${anos[2].slice(2)}</th><th>${D.ano} (${D.parcial?`até ${D.parcial.dia}/${D.parcial.mes.slice(5)}`:`${nm} meses`})</th><th>Média/mês ${anos[2]}</th><th>Média/mês ${D.ano}</th><th>% média mensal</th></tr></thead><tbody>`;
   ord.forEach(s=>h+=row(`${s} (${nVaras(s)})`, sc[s], s===foco?'hl':''));
   h += row(`Total TRT-15 (${D.varas.length})`, T, 'tot') + '</tbody>';
   document.getElementById('tb-an').innerHTML = h;
@@ -281,6 +285,12 @@ fetch('dados.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   document.getElementById('pill-periodo').textContent = `Período: ${D.periodo}`;
   document.getElementById('pill-atual').textContent = `Atualizado em ${D.gerado_em}`;
   document.getElementById('pill-prelim').textContent = `${MES[+D.meses.at(-1).slice(5)-1]}/${D.ano}: dados preliminares, sujeitos a ressalvas`;
+  if(D.parcial){
+    const ate = `${String(D.parcial.dia).padStart(2,'0')}/${D.parcial.mes.slice(5)}/${D.ano}`;
+    document.getElementById('pill-prelim').textContent = `Dados parciais: até ${ate}`;
+    const av = document.getElementById('aviso-parcial'); av.style.display='block';
+    av.innerHTML = `<b>Observação:</b> os dados de ${MES_L[+D.parcial.mes.slice(5)-1]} vão até <b>${ate}</b>. O mês ainda não fechou, e os números serão atualizados com a remessa mensal do e-Gestão.`;
+  }
   const sf = document.getElementById('sel-foco'), sv = document.getElementById('sel-vt-sc');
   sv.innerHTML = '<option value="">Todas</option>';
   D.scs.forEach(s=>{ sf.add(new Option(s,s,false,s===foco)); sv.add(new Option(s,s)); });
