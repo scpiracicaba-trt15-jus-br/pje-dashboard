@@ -220,7 +220,7 @@ for m in MS:
     fn = os.path.join(AQUI, 'base', f'conferencia_{m}.json')
     if os.path.exists(fn):
         c = json.load(open(fn))
-        conf.append(f"{MESES_LONGOS[int(m[5:]) - 1].capitalize()}: pendentes ({f(c['pend'])}), liquidação ({f(c['liq'])}) e execução forçada ({f(c['exf'])}) conferem com a linha \"Total\" do relatório.")
+        conf.append(f"{MESES_LONGOS[int(m[5:]) - 1].capitalize()}: pendentes ({f(c['pend'])}), liquidação ({f(c['liq'])}) e execução forçada ({f(c['exf'])}) conferem com {'os totais por Secretaria Conjunta do e-SinCor' if c.get('fonte') == 'e-SinCor' else 'a linha "Total" do relatório'}.")
 textos = {'ano': ano, 'meses': mlab, 'periodo': periodo, 'ab': ab_per, 'corte': data_corte, 'NM': NM,
           'cap': CAP, 'resumo_sc': resumo_sc(), 'resumo_vt': resumo_vt(), 'anual1': t1, 'anual2': t2,
           'anos': A3, 'conferencias': conf, 'gerado': datetime.date.today().strftime('%d/%m/%Y')}

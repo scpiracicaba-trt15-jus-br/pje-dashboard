@@ -93,7 +93,7 @@ const children = [
   new Paragraph({border: {bottom: {style: BorderStyle.SINGLE, size: 12, color: NAVY, space: 4}}, spacing: {after: 240},
     children: [tr(`Fonte: Relatórios do Sistema e-Gestão – TST. Atualizado automaticamente em ${T.gerado}. Linhas destacadas: SC Piracicaba e suas varas.`, {size: 18, color: '595959'})]}),
   H(HeadingLevel.HEADING_1, 'Notas sobre os dados'),
-  bullet(`Período: ${T.periodo}, com os relatórios mensais de conhecimento e de execução (cumprimento de sentença) das ${R.vt.rec.length} Varas do Trabalho, recebidos no e-mail "Estatística do 1º Grau".`),
+  bullet(`Período: ${T.periodo}, com os relatórios mensais de conhecimento e de execução (cumprimento de sentença) das ${R.vt.rec.length} Varas do Trabalho, recebidos no e-mail "Estatística do 1º Grau" ou extraídos do e-SinCor.`),
   bullet('Estrutura: a Parte I traz as estatísticas por Secretaria Conjunta, a Parte II por Vara do Trabalho, sempre mês a mês e no acumulado, e a Parte III o comparativo anual de processos recebidos.'),
   bullet('Conferência: os números de cada mês só entram no documento se a soma das varas bater com a linha "Total" do relatório (pendentes de baixa, extinções na liquidação e na execução forçada). Os relatórios de maio/2026 eram imagens escaneadas e foram transcritos e conferidos manualmente.'),
   ...T.conferencias.map(bullet),
